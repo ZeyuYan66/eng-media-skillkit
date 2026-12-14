@@ -46,7 +46,8 @@ jobs:
           cache: pip
           cache-dependency-path: tools/requirements-data.txt
       - name: Install the optional data example dependencies
-        run: python -m pip install --only-binary=:all: -r tools/requirements-data.txt
+        run: |
+          python -m pip install --only-binary=:all: -r tools/requirements-data.txt
       - name: Test the engineering data examples
         run: |
           python -c "import numpy, scipy, pandas, matplotlib, statsmodels, pydoe, pint, uncertainties"
