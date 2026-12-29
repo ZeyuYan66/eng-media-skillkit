@@ -10,13 +10,25 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGINAL = {"engineering-media-studio", "lab-demo-edit"}
+ORIGINAL = {"engineering-media-studio", "lab-demo-edit", "sensor-log-check"}
 INCLUDE_DIRS = ("catalog", "docs", "skills", "tests", "tools")
 INCLUDE_FILES = (
     "install.py", "LICENSE", "README.md", "README.en.md",
     "THIRD_PARTY.md", "THIRD_PARTY.en.md",
 )
 IGNORED = {".git", ".DS_Store", "node_modules", "__pycache__"}
+TEXT_TYPES = {".csv", ".drawio", ".js", ".json", ".jsonl", ".md", ".py", ".sh",
+              ".srt", ".txt", ".yaml", ".yml"}
+
+
+def release_bytes(path):
+    """Use LF for UTF-8 sources even in existing CRLF checkouts. Preserve assets verbatim."""
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_TYPES or path.name in {"LICENSE", "NOTICE"}:
+        if b"\r\n" in data and b"\0" not in data:
+            data.decode("utf-8")
+            return data.replace(b"\r\n", b"\n")
+    return data
 
 
 def check_skills():
@@ -43,7 +55,7 @@ def paths():
     yield from (ROOT / name for name in INCLUDE_FILES)
     for name in INCLUDE_DIRS:
         for path in (ROOT / name).rglob("*"):
-            if set(path.parts) & IGNORED or path.suffix in {".pyc", ".pyo"}:
+            if set(path.relative_to(ROOT).parts) & IGNORED or path.suffix in {".pyc", ".pyo"}:
                 continue
             info = path.lstat()
             if path.is_symlink() or getattr(info, "st_file_attributes", 0) & 1024:
@@ -70,7 +82,7 @@ def build(version, output):
             mode = 0o755 if path.suffix == ".sh" else 0o644
             entry.create_system = 3
             entry.external_attr = (stat.S_IFREG | mode) << 16
-            bundle.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            bundle.writestr(entry, release_bytes(path), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     digest_file = output / "SHA256SUMS.txt"
     previous = digest_file.read_text(encoding="utf-8").splitlines() if digest_file.exists() else []

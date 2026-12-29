@@ -11,20 +11,6 @@ import zipfile
 import build_release
 
 
-def same_contents(archived, checked_out):
-    if archived == checked_out:
-        return True
-    # Git can check out text as CRLF on Windows. Keep binary comparisons exact.
-    if b"\0" in archived or b"\0" in checked_out:
-        return False
-    try:
-        archive_text = archived.decode("utf-8").replace("\r\n", "\n")
-        checkout_text = checked_out.decode("utf-8").replace("\r\n", "\n")
-        return archive_text == checkout_text
-    except UnicodeDecodeError:
-        return False
-
-
 def verify(archive, expected_skills):
     manifest = archive.with_name("SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
@@ -52,7 +38,7 @@ def verify(archive, expected_skills):
                 data = bundle.read(name)
                 if path.suffix == ".sh" and b"\r\n" in data:
                     raise ValueError(f"shell script in ZIP needs Unix line endings: {name}")
-                if not same_contents(data, path.read_bytes()):
+                if data != build_release.release_bytes(path):
                     raise ValueError(f"ZIP contents differ from checkout: {name}")
             bundle.extractall(temp)
         print(f"Verified {len(expected)} files and {count} skills in {archive.name}.", flush=True)

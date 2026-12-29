@@ -78,12 +78,12 @@
       "path": "skills/easyeda-format-skill",
       "license": "MIT",
       "license_file": "skills/easyeda-format-skill/LICENSE",
-      "source": "https://github.com/easyeda/easyeda-pro-format-skill/tree/4fcab1747d47b2ae01d7f93a485859970c5cf933",
-      "revision": "4fcab1747d47b2ae01d7f93a485859970c5cf933",
+      "source": "https://github.com/easyeda/easyeda-format-skill/tree/dd668f5ba5148365c89df0b45d5afc5e60ce8404/skill_zh-cn",
+      "revision": "dd668f5ba5148365c89df0b45d5afc5e60ce8404",
       "category_zh": "电子与机器人",
-      "description_zh": "查阅嘉立创 EDA 专业版图元格式，生成数据并按文档类型校验。",
-      "requires_zh": "Node.js。在工作区复制一份技能目录，在副本中运行 npm ci --ignore-scripts 安装锁定的 Ajv 依赖。",
-      "packaging_zh": "保留图元、示例、schema 和依赖锁。修正校验器对记录行尾、丝印分隔符和图元类型的处理，用 3.3 V 分压电路图元复测。"
+      "description_zh": "生成嘉立创 EDA 格式图元，核对单条记录与整份 PCB 源文档。",
+      "requires_zh": "整份文档校验只需 Node.js。单条图元校验还需复制技能到工作区，在副本内运行 npm ci --ignore-scripts 安装锁定的 Ajv 依赖。",
+      "packaging_zh": "使用 1.5.0 中文版及整份源码校验器，保留原调用名、图元类型和分隔符校验修复。附 3.3 V 分压器格式示例。"
     },
     {
       "name": "embedded-systems",

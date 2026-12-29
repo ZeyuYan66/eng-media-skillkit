@@ -1,0 +1,6 @@
+{"type": "DOCHEAD", "ticket": 0}||{"docType": "PCB", "client": "dace112233445566", "uuid": "badd112233445566"}|
+{"type": "CANVAS", "ticket": 1, "id": "CANVAS"}||{"originX": 0, "originY": 0, "unit": "mm", "gridXSize": 10, "gridYSize": 10, "snapXSize": 1, "snapYSize": 1, "altSnapXSize": 0.1, "altSnapYSize": 0.1, "gridType": "NONE", "multiGridType": "NONE", "multiGridRatio": 10, "highlightValue": 0.5, "layerBrightness": "NORMAL"}|
+{"type": "META", "ticket": 2, "id": "META"}||{"board": "", "parent": "", "title": "3.3 V divider", "source": "", "zIndex": null, "folder": ""}|
+{"type": "LINE", "ticket": 3, "id": "0000000000000003"}||{"partitionId": "", "groupId": "0", "netName": "+3V3", "layerId": 1, "startX": 0, "startY": 0, "endX": 100, "endY": 0, "width": 10, "locked": true, "zIndex": 3}|
+{"type": "LINE", "ticket": 4, "id": "0000000000000004"}||{"partitionId": "", "groupId": "0", "netName": "ADC_MID", "layerId": 1, "startX": 200, "startY": 0, "endX": 300, "endY": 0, "width": 10, "locked": true, "zIndex": 4}|
+{"type": "LINE", "ticket": 5, "id": "0000000000000005"}||{"partitionId": "", "groupId": "0", "netName": "GND", "layerId": 1, "startX": 400, "startY": 0, "endX": 500, "endY": 0, "width": 10, "locked": true, "zIndex": 5}|

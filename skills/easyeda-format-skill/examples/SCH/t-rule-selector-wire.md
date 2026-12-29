@@ -5,7 +5,7 @@
 ### 示例 1
 
 ```
-{"type":"RULE_SELECTOR","id":"[\"RULE_SELECTOR\",[\"NET\",\"GND\"]]","ticket":1}||{"ruleOrder":4,"ruleKeyValue":{"SAFE":"通用","OTHER":"通用"},"copperValue":{},"innerPlaneValue":{}}
+{"type":"RULE_SELECTOR","id":"[\"RULE_SELECTOR\",[\"NET\",\"GND\"]]","ticket":1}||{"ruleOrder":4,"ruleKeyValue":{"SAFE":"General","OTHER":"General"},"copperValue":{},"innerPlaneValue":{}}
 ```
 
 ## 返回文档

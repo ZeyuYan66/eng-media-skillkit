@@ -20,7 +20,7 @@ jobs:
       - run: python tools/render_english.py --check
       - run: python tools/skill_index.py --check
       - name: Build a release from the checkout
-        run: python tools/build_release.py 1.2.0 --output build-check
+        run: python tools/build_release.py 1.3.0 --output build-check
       - name: Prepare FFmpeg, GIF and EasyEDA example dependencies
         if: runner.os == 'Linux'
         run: |
@@ -34,7 +34,7 @@ jobs:
           npm ci --prefix "$RUNNER_TEMP/eda" --ignore-scripts --no-audit --no-fund --replace-registry-host=always
           echo "NODE_PATH=$RUNNER_TEMP/eda/node_modules" >> "$GITHUB_ENV"
       - name: Verify and test the published ZIP
-        run: python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
+        run: python tools/verify_release.py downloads/eng-media-skillkit-v1.3.0.zip --skills 82
 
   engineering-data:
     runs-on: ubuntu-latest

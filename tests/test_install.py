@@ -38,6 +38,37 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return result.stdout + result.stderr
 
+    def test_uninstall_at_missing_destination_does_not_create_it(self):
+        self.cli("uninstall")
+        self.assertFalse(self.dest.parent.exists())
+        self.assertIn("already absent", self.cli("uninstall", "--skill", "robot-demo"))
+        self.assertFalse(self.dest.parent.exists())
+
+    def test_incomplete_search_index_is_an_actionable_error(self):
+        output = self.cli("list", "--search", "robot", code=1)
+        self.assertNotIn("Traceback", output)
+        self.assertIn("extract", output)
+        self.assertFalse(self.dest.exists())
+
+    def test_dry_run_preserves_all_files_and_reports_conflicts(self):
+        output = self.cli("install", "--dry-run")
+        self.assertIn("render-demo: would install", output)
+        self.assertFalse(self.dest.parent.exists())
+        self.cli("install", "--skill", "robot-demo")
+        local = self.dest / "robot-demo" / "SKILL.md"
+        before = local.read_bytes()
+        (self.skills / "robot-demo" / "SKILL.md").write_bytes(b"v2")
+        self.assertIn("would update", self.cli("update", "--dry-run"))
+        self.assertIn("would remove", self.cli("uninstall", "--dry-run"))
+        self.assertEqual(local.read_bytes(), before)
+        local.write_bytes(b"personal")
+        self.assertIn("modified", self.cli("uninstall", "--dry-run", code=1))
+        self.assertEqual(local.read_bytes(), b"personal")
+        transaction = self.dest / installer.TRANSACTION
+        transaction.mkdir()
+        self.assertIn("interrupted", self.cli("update", "--dry-run", code=1))
+        self.assertTrue(transaction.exists())
+
     def test_redirected_output_preserves_unicode_destination(self):
         dest = self.root / "实验 🎬" / "skills"
         command = [sys.executable, str(self.script), "install", "--dest", str(dest),
@@ -323,6 +354,45 @@ class InstallerTests(unittest.TestCase):
 
 
 class ShippedBundleTests(unittest.TestCase):
+    def test_profiles_scope_search_update_and_removal_even_when_empty(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp) / "skills"
+
+            def run(*args, code=0):
+                result = subprocess.run([sys.executable, str(ROOT / "install.py"), "--dest",
+                                         str(dest), *args], capture_output=True, encoding="utf-8")
+                self.assertEqual(result.returncode, code, result.stderr)
+                return result.stdout
+
+            video = set(run("list", "--profile", "video").splitlines())
+            engineering = set(run("list", "--profile", "engineering").splitlines())
+            self.assertTrue({"ffmpeg", "capcut-edit", "lab-demo-edit"} <= video)
+            self.assertTrue({"cadquery-llm", "uncertainty-and-units", "embedded-systems"} <= engineering)
+            self.assertIn("sensor-log-check", engineering)
+            self.assertEqual((len(engineering), len(video)), (20, 7))
+            self.assertTrue(engineering.isdisjoint(video))
+            catalog = (ROOT / "docs/SKILLS.md").read_text(encoding="utf-8")
+            for label, expected in (("engineering", engineering), ("video", video)):
+                listed = {line.split("]", 1)[0][3:] for line in catalog.splitlines()
+                          if line.startswith("| [") and line.endswith(f"| {label} |")}
+                self.assertEqual(listed, expected)
+            self.assertIn("No matches", run("list", "--profile", "video", "--search", "CAD"))
+            self.assertEqual(set(run("list", "--profile", "video", "--profile", "engineering")
+                                 .splitlines()), video | engineering)
+            run("install", "--profile", "video", "--dry-run")
+            self.assertFalse(dest.exists())
+            run("install", "--skill", "cadquery-llm")
+            run("update", "--profile", "engineering")
+            run("uninstall", "--profile", "video")
+            self.assertEqual(installer.managed_names(dest), {"cadquery-llm"})
+            run("install", "--profile", "video")
+            self.assertEqual(installer.managed_names(dest), video | {"cadquery-llm"})
+            run("uninstall", "--profile", "typo", code=2)
+            run("uninstall", "--skill", "cadquery-llm", "--profile", "video", code=2)
+            self.assertEqual(installer.managed_names(dest), video | {"cadquery-llm"})
+            run("uninstall", "--profile", "video")
+            self.assertEqual(installer.managed_names(dest), {"cadquery-llm"})
+
     def test_search_matches_bilingual_descriptions_and_keeps_list_read_only(self):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "技能"

@@ -1,14 +1,25 @@
 # Codex Skills for Engineering Students and Light Video Editing
 
-[简体中文](README.md) · English · [81 installable skills](docs/SKILLS.md) · [GitHub repository](https://github.com/ZeyuYan66/eng-media-skillkit)
+[简体中文](README.md) · English · [82 installable skills](docs/SKILLS.md) · [GitHub repository](https://github.com/ZeyuYan66/eng-media-skillkit)
 
-Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot list into CapCut subtitles. Install all **81 skills** offline with one command or pick the ones you need. Modeling, slicing and video export require separate software.
+Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot list into CapCut subtitles. Install all **82 skills** offline with one command or pick the ones you need. Modeling, slicing and video export require separate software.
+
+**New to the kit?** Start with the 27 engineering and editing skills. The full collection also covers research writing, programming and design. [Latest release](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [Release notes](docs/MAINTAINING.en.md)
 
 ## Download and install
 
-1. Download **[eng-media-skillkit-v1.2.0.zip](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)**, extract it, and open a terminal in the `eng-media-skillkit` folder containing `install.py`.
-2. Run `python install.py` with Python 3.10 or newer. Use `py install.py` on Windows or `python3 install.py` on macOS and Linux if that is how Python is installed.
+1. Download **[eng-media-skillkit-v1.3.0.zip](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip)**, extract it, and open a terminal in the `eng-media-skillkit` folder containing `install.py`.
+2. With Python 3.10 or newer, choose one installation command below. You can also use `py` on Windows or `python3` on macOS and Linux.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
+
+| Install | Command |
+| --- | --- |
+| Engineering and video essentials, 27 skills | `python install.py install --profile engineering --profile video` |
+| Engineering, 20 skills for CAD, electronics, sampling and plotting | `python install.py install --profile engineering` |
+| Light editing, 7 skills for subtitles, cuts and GIFs | `python install.py install --profile video` |
+| All 82 skills | `python install.py` |
+
+Append `--dry-run` to preview changes and conflicts before installing, updating or uninstalling. The preview leaves the destination untouched. List the editing profile with `python install.py list --profile video` or substitute `engineering` to see the other list.
 
 The default destination is `~/.agents/skills`. If you set `CODEX_HOME`, the installer uses its `skills` directory. Pass `--dest "~/.codex/skills"` if your Codex installation uses that location. To install into a single project, run the installer using its absolute path from the project root with `--dest .agents/skills`.
 
@@ -25,9 +36,9 @@ Choose a name in the [bilingual index](docs/SKILLS.md) to read its guide. Search
 | Update previously installed skills | `python install.py update` |
 | Remove just the lab editing skill | `python install.py uninstall --skill lab-demo-edit` |
 
-Run updates from the newly extracted folder using the same `--dest` as before. If the installer finds no managed skills, check the path with `status`. Updates preserve your selection, unrelated skills and locally edited files. Running `uninstall` without `--skill` removes all unmodified skills installed by this pack.
+**To upgrade from v1.2.0**, run `python install.py update` from the new folder using the same `--dest` as before. This updates previously installed skills. To add the new sensor checker, follow with `python install.py install --skill sensor-log-check`. If the installer finds no managed skills, check the path with `status`.
 
-**Upgrading from v1.1.3** and want all ten additions? Run `python install.py update` followed by `python install.py install`. To add just the unit conversion tools, use `python install.py install --skill uncertainty-and-units` for the second command.
+The installer preserves local edits and unrelated skills with the same name. Repeat `--profile` to combine profiles. The option works with `list`, `status`, `update` and `uninstall` as well. Choose either `--profile` or `--skill` per command. Profile removal matches the current list of names, including any installed individually through this kit. Running `python install.py uninstall` removes all unmodified skills installed by the kit.
 
 ## Try a workflow
 
@@ -39,6 +50,20 @@ Run updates from the newly extracted folder using the same `--dest` as before. I
 | Experiments and measurement | “Randomize a six-run test of three layer heights and two print speeds. Distinguish separate specimens from repeated readings of one specimen.” | `experimental-design`, `statistical-power`, `uncertainty-and-units`, `pandas-pro`, `statistical-analysis`. [Experiment and unit conversion examples](docs/DATA-EXAMPLES.md) |
 | Lab figures and presentations | “Use `$academic-plotting` to turn this CSV into a report figure with units, sample counts, and a script I can rerun.” | `academic-plotting`, `literature-review`, `scientific-critical-thinking`, `presenting-conference-talks`. |
 | Short demo videos | “Use `$lab-demo-edit` to pick the shots from setup through the final reading and create an SRT I can import into CapCut.” | `lab-demo-edit`, `ffmpeg`, `video-edit`, `capcut-edit`. Export with FFmpeg or a video editor. Draft editing requires a compatible editor version and the CapCut CLI. |
+
+### Check a log, a PCB document and a short video
+
+Run these independent examples from the extracted folder. The log check uses Python alone. The PCB example needs Node.js. The video check also needs FFprobe.
+
+```sh
+python skills/sensor-log-check/scripts/check_log.py skills/sensor-log-check/assets/sensor.csv --expected-hz 100 --value-column load_N
+node skills/easyeda-format-skill/validate-source.js skills/easyeda-format-skill/examples/divider.txt --json
+python skills/lab-demo-edit/scripts/timeline.py docs/examples/calibration-shots.en.csv --media-dir docs/examples --srt calibration-demo.srt
+```
+
+- The [simulated log](skills/sensor-log-check/assets/sensor.csv) has a median period of 10 ms. Look for a repeated timestamp, a clock reversal, a 30 ms interval between lines 5 and 6, and one blank reading. Consult the acquisition notes before attributing the gap to data loss.
+- The [voltage divider example](skills/easyeda-format-skill/examples/divider.txt) should return `ok: true`. This checks document structure. Verify connectivity and clearances separately.
+- The [English shot list](docs/examples/calibration-shots.en.csv) references the bundled video. Omit `--srt calibration-demo.srt` for a preview. An out point beyond the video track duration will identify the offending row. Use a fresh file name when exporting. [English SRT](docs/examples/calibration.en.srt) · [Chinese shot list](docs/examples/calibration-shots.csv)
 
 **Sensor calibration example.** Eleven simulated readings between 0 and 20 N give a fitted slope of 0.500 mV/N. The silent demo leaves the screen free of captions from 2.50 to 3.75 seconds so viewers can follow the readings. [CSV data](docs/examples/calibration.csv) · [Plot](docs/examples/calibration.png) · [7.5-second video](docs/examples/calibration.mp4) · [Chinese SRT](docs/examples/calibration.srt)
 
@@ -52,7 +77,7 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 
 ## Catalog, licenses, and maintenance
 
-The download installs **81 skills**. The December 14, 2026 snapshot covers 112 personal skill entries, seven system entries, 107 skills listed by plugins in the session, 53 other cached plugin entries, and 22 reference collections. System skills and plugin features come through their respective hosts. MATLAB, Simulink, and similar tools use their own licenses.
+The download installs **82 skills**. The December 29, 2026 inventory covers 129 personal entries, seven system entries, 112 plugin skills listed in the session, 54 other cached plugin entries and 22 reference collections. The 17 newly inventoried entries, including Arduino, SOLIDWORKS and the official Jianying service, appear in the catalog only. System skills and plugins come through their hosts. External software has separate licensing requirements.
 
 - Check the original installation and host-provided plugins. [Environment inventory](docs/CATALOG.en.md)
 - Find pinned upstream revisions and requirements for tools such as MATLAB and Simulink. [Source index](docs/SOURCES.en.md)

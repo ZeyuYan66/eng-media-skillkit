@@ -19,3 +19,13 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,codec_type,widt
 ```
 
 示例镜头表使用虚构文件名和文案，可以直接试算字幕。剪成实际视频时替换为真实素材，核对每段出点在相应文件长度内。
+
+## 用实际素材核对镜头
+
+在技能目录运行以下命令，把路径换成自己的镜头表和素材目录。仅预览时间线时省略 `--srt`。整张表都没填字幕时，脚本会提示并停止导出，避免生成空文件。
+
+```sh
+python scripts/timeline.py "/project/shots.csv" --media-dir "/project/clips" --srt "/project/cut.srt"
+```
+
+使用 `--media-dir` 时，`source` 填素材目录内的相对路径。脚本用本机 FFprobe 读取第一条视频轨道的时长。若素材缺失、无法确认视频时长或出点越界，先修正报错行再导出。较长的音轨不能延长画面。这一步只核对时间范围，逐帧剪切还需在编辑器中检查。

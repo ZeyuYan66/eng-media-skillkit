@@ -21,6 +21,18 @@ FORMAT = "eng-media-skillkit/1"
 NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,127}\Z")
 HASH = re.compile(r"[a-f0-9]{64}\Z")
 SOURCE_IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".DS_Store", ".git", "node_modules")
+PROFILES = {
+    "engineering": (
+        "engineering-media-studio drawio-skill cad cadquery-llm engineering-drawing print3d "
+        "easyeda-format-skill embedded-systems pcb robot-perception ros2 tf2-transforms "
+        "experimental-design statistical-power uncertainty-and-units pandas-pro "
+        "statistical-analysis academic-plotting python-pro sensor-log-check"
+    ).split(),
+    "video": (
+        "lab-demo-edit ffmpeg capcut-edit video-edit slack-gif-creator "
+        "openmotion-bilingual-captions openmotion-caption-styling"
+    ).split(),
+}
 
 
 class PackError(Exception):
@@ -283,12 +295,15 @@ def managed_names(dest):
             and kind(p) == "dir" and kind(p / RECEIPT) != "missing"}
 
 
-def process(action, dest, name, bundled):
+def process(action, dest, name, bundled, *, dry_run=False):
     state, current = installed_state(dest / name, name)
     if action == "uninstall":
         if state == "missing":
             return "already absent"
         check(state == "managed", f"{state}; preserved")
+        if dry_run:
+            protect_source(dest / name)
+            return "would remove"
         replace(dest, name, current, None)
         return "removed"
     if state in {"modified", "unmanaged"}:
@@ -308,6 +323,9 @@ def process(action, dest, name, bundled):
     if current == available:
         return "current"
     check(not current or action == "update", "update available; run update")
+    if dry_run:
+        protect_source(dest / name)
+        return "would update" if current else "would install"
     replace(dest, name, current, available)
     return "updated" if current else "installed"
 
@@ -318,14 +336,33 @@ def default_dest():
     return base / "skills"
 
 
+def read_index(bundled):
+    message = "skill index missing or inconsistent; extract the complete ZIP into a new folder"
+    check(kind(SOURCE.parent / "tools" / "skill_index.py") == "file", message)
+    try:
+        from tools.skill_index import entries
+        index = entries()
+    except (ImportError, KeyError, IndexError, OSError, TypeError, ValueError) as exc:
+        raise PackError(message) from exc
+    check(index.keys() == bundled, message)
+    return index
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", nargs="?", default="install",
                         choices=["install", "list", "status", "update", "uninstall"])
     parser.add_argument("--dest", type=Path, default=default_dest(), help="target skills directory")
-    parser.add_argument("--skill", action="append", metavar="NAME", help="limit to a skill (repeatable)")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--skill", action="append", metavar="NAME", help="limit to a skill (repeatable)")
+    selection.add_argument("--profile", action="append", choices=sorted(PROFILES),
+                           help="select a set of skills by task (repeatable)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="preview install, update or uninstall without writing files")
     parser.add_argument("--search", metavar="TEXT", help="list only: find a skill by name or purpose in Chinese or English")
     args = parser.parse_args(argv)
+    if args.dry_run and args.action in {"list", "status"}:
+        parser.error("use --dry-run with install, update or uninstall")
     if args.search is not None and (args.action != "list" or not args.search.strip()):
         parser.error("use list --search with a non-empty keyword")
     try:
@@ -334,6 +371,10 @@ def main(argv=None):
             if not NAME.fullmatch(name):
                 parser.error(f"invalid skill name: {name}")
         requested = set(args.skill or ())
+        if args.profile:
+            requested = {name for profile in args.profile for name in PROFILES[profile]}
+            check(requested and requested <= bundled,
+                  "profile incomplete; extract the complete ZIP into a new folder")
         if args.action in {"install", "list"} and not requested <= bundled:
             parser.error("unknown skill: " + ", ".join(sorted(requested - bundled)))
         if args.action == "list":
@@ -342,9 +383,7 @@ def main(argv=None):
                 for name in names:
                     print(name)
                 return 0
-            from tools.skill_index import entries
-            index = entries()
-            check(index.keys() == bundled, "skill index differs from this bundle")
+            index = read_index(bundled)
             term = args.search.strip().casefold()
             # "CAD" should find CADQuery without matching the middle of "academic".
             boundary = r"(?<![a-z0-9])" if term[0].isascii() and term[0].isalnum() else ""
@@ -374,9 +413,17 @@ def main(argv=None):
             else:
                 default = known
             names = requested or default
+            if args.profile and args.action in {"update", "uninstall"}:
+                # An empty intersection must never fall back to every managed skill.
+                names = requested & managed
             if not names <= known:
                 parser.error("unknown skill: " + ", ".join(sorted(names - known)))
             print(f"Skills directory: {dest}")
+            if args.dry_run:
+                print("Dry run. No files will be changed.")
+            if args.action == "uninstall" and not names:
+                print("No matching installed skills to remove.")
+                return 0
             if args.action == "update" and not names:
                 print("No installed skills from this bundle to update. "
                       "Check --dest or run install for a new installation.")
@@ -384,7 +431,7 @@ def main(argv=None):
             problems = 0
             for name in sorted(names):
                 try:
-                    result = process(args.action, dest, name, name in bundled)
+                    result = process(args.action, dest, name, name in bundled, dry_run=args.dry_run)
                 except (PackError, OSError, ValueError) as exc:
                     problems += 1
                     print(f"{name}: {exc}", file=sys.stderr)
@@ -395,11 +442,11 @@ def main(argv=None):
                     print(f"{name}: {result}")
             return int(problems != 0)
 
-        if args.action == "status":
+        if args.action == "status" or args.dry_run:
             if kind(dest / TRANSACTION) != "missing":
                 raise PackError("interrupted operation; rerun install, update or uninstall for recovery")
             return run()
-        if args.action == "update" and kind(dest) == "missing":
+        if args.action in {"update", "uninstall"} and kind(dest) == "missing":
             return run()
         with locked(dest):
             finish_transaction(dest)
@@ -410,6 +457,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     # Windows pipes and log files may otherwise use a legacy code page.
     for stream in (sys.stdout, sys.stderr):
         if stream is not None and not stream.isatty():

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-14",
+  "snapshot_date": "2026-12-29",
   "personal": [
     {
       "id": "3d-printing",
@@ -42,6 +42,38 @@
       "name": "apple-design",
       "category": "视频、图像与设计",
       "summary_zh": "参照苹果平台的界面规范审阅导航、控件和交互。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "archify",
+      "name": "archify",
+      "category": "软件工程与自动化",
+      "summary_zh": "将结构化 JSON 转为可交互的架构图或流程图，导出独立 HTML。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "arduino-cli-skill",
+      "name": "arduino-cli-skill",
+      "category": "机械、电子与机器人",
+      "summary_zh": "配置开发板选项，编译 Arduino 和 ESP32 草图，检查编译结果。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "awesome-design-md",
+      "name": "awesome-design-md",
+      "category": "视频、图像与设计",
+      "summary_zh": "查询品牌设计规范中的颜色、字体和界面布局。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "awesome-resources",
+      "name": "awesome-resources",
+      "category": "学习、研究与办公",
+      "summary_zh": "查找机器人、电子和软件项目的开源资源清单。",
       "individually_enabled": true,
       "listed_in_session": true
     },
@@ -98,6 +130,14 @@
       "name": "browser-workbench",
       "category": "软件工程与自动化",
       "summary_zh": "为网页操作、本地 Web 测试和截图选择相应模块。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "build-your-own-x",
+      "name": "build-your-own-x",
+      "category": "学习、研究与办公",
+      "summary_zh": "查找从零实现编译器、物理引擎或渲染器的动手教程。",
       "individually_enabled": true,
       "listed_in_session": true
     },
@@ -255,6 +295,14 @@
       "individually_enabled": false,
       "listed_in_session": false,
       "via": "codebase-workbench"
+    },
+    {
+      "id": "easyeda-cli",
+      "name": "easyeda-cli",
+      "category": "机械、电子与机器人",
+      "summary_zh": "查询嘉立创 EDA 专业版的编辑器接口，检查项目或导出设计资料。",
+      "individually_enabled": true,
+      "listed_in_session": true
     },
     {
       "id": "easyeda-eprj3",
@@ -430,6 +478,14 @@
       "listed_in_session": true
     },
     {
+      "id": "hyperframes",
+      "name": "hyperframes",
+      "category": "视频、图像与设计",
+      "summary_zh": "把网页动效、产品演示或仪表盘渲染成 MP4。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
       "id": "i-have-adhd",
       "name": "i-have-adhd",
       "category": "学习、研究与办公",
@@ -461,6 +517,14 @@
       "individually_enabled": false,
       "listed_in_session": false,
       "via": "codebase-workbench"
+    },
+    {
+      "id": "jianying-create",
+      "name": "jianying-create",
+      "category": "视频、图像与设计",
+      "summary_zh": "通过剪映官方服务查找草稿、整理口播、剪辑并导出成片。",
+      "individually_enabled": true,
+      "listed_in_session": true
     },
     {
       "id": "karpathy-guidelines",
@@ -521,6 +585,14 @@
       "via": "engineering-workflow"
     },
     {
+      "id": "mineru",
+      "name": "mineru",
+      "category": "学习、研究与办公",
+      "summary_zh": "从扫描件和双栏论文中识别文字、表格及公式。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
       "id": "mod-any-game",
       "name": "mod-any-game",
       "category": "视频、图像与设计",
@@ -541,6 +613,22 @@
       "name": "office-workflow-workbench",
       "category": "学习、研究与办公",
       "summary_zh": "为纪要、表格、演示和协作文档选择制作流程。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "open-design",
+      "name": "open-design",
+      "category": "视频、图像与设计",
+      "summary_zh": "筛选可在本机预览的页面、海报和演示模板。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "openmontage",
+      "name": "openmontage",
+      "category": "视频、图像与设计",
+      "summary_zh": "按剪辑清单裁切和拼接屏幕演示片段，合成 MP4。",
       "individually_enabled": true,
       "listed_in_session": true
     },
@@ -602,6 +690,14 @@
       "listed_in_session": true
     },
     {
+      "id": "public-apis",
+      "name": "public-apis",
+      "category": "软件工程与自动化",
+      "summary_zh": "按主题、密钥要求和 HTTPS 支持筛选公开数据接口。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
       "id": "python-pro",
       "name": "python-pro",
       "category": "软件工程与自动化",
@@ -626,6 +722,14 @@
       "listed_in_session": true
     },
     {
+      "id": "reverse-engineer-anything",
+      "name": "reverse-engineer-anything",
+      "category": "软件工程与自动化",
+      "summary_zh": "只读识别获授权的程序与固件文件格式和处理器架构。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
       "id": "robot-perception",
       "name": "robot-perception",
       "category": "机械、电子与机器人",
@@ -638,6 +742,14 @@
       "name": "ros2",
       "category": "机械、电子与机器人",
       "summary_zh": "组织 ROS 2 节点、通信接口及运行配置。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "rtk",
+      "name": "rtk",
+      "category": "软件工程与自动化",
+      "summary_zh": "合并重复日志并提取命令输出中的关键错误。",
       "individually_enabled": true,
       "listed_in_session": true
     },
@@ -711,6 +823,22 @@
       "name": "software-engineering-guides",
       "category": "软件工程与自动化",
       "summary_zh": "查阅 FastAPI、Rust、需求、接口联调、架构选择和部署指南。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "solidworks-automation",
+      "name": "solidworks-automation",
+      "category": "机械、电子与机器人",
+      "summary_zh": "处理 SOLIDWORKS 零件、装配体、工程图及 STEP 导出。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
+      "id": "spec-kit",
+      "name": "spec-kit",
+      "category": "软件工程与自动化",
+      "summary_zh": "查找需求规格、实现计划和任务清单模板。",
       "individually_enabled": true,
       "listed_in_session": true
     },
@@ -890,6 +1018,14 @@
       "listed_in_session": true
     },
     {
+      "id": "voicestudio",
+      "name": "voicestudio",
+      "category": "视频、图像与设计",
+      "summary_zh": "在本机合成旁白、转写音视频并生成带时间码的 SRT 字幕。",
+      "individually_enabled": true,
+      "listed_in_session": true
+    },
+    {
       "id": "web-performance",
       "name": "web-performance",
       "category": "软件工程与自动化",
@@ -980,7 +1116,7 @@
     {
       "provider": "openai-bundled",
       "plugin": "computer-use",
-      "version": "26.1209.41427",
+      "version": "26.1218.102019",
       "id": "computer-use",
       "name": "computer-use",
       "summary_zh": "操作 Windows 应用完成界面任务。",
@@ -988,8 +1124,17 @@
     },
     {
       "provider": "openai-bundled",
+      "plugin": "plan",
+      "version": "0.45.2",
+      "id": "plan",
+      "name": "plan",
+      "summary_zh": "把任务拆成步骤并跟踪执行进度。",
+      "listed_in_session": false
+    },
+    {
+      "provider": "openai-bundled",
       "plugin": "visualize",
-      "version": "1.0.132",
+      "version": "1.1.1",
       "id": "visualize",
       "name": "visualize",
       "summary_zh": "创建支持交互的可视化图表与讲解工具。",
@@ -1024,8 +1169,17 @@
     },
     {
       "provider": "openai-curated-remote",
+      "plugin": "audiogen",
+      "version": "1.0.25",
+      "id": "generate-audio",
+      "name": "generate-audio",
+      "summary_zh": "按描述合成语音、音乐或音效。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
       "plugin": "canva",
-      "version": "17.0.5",
+      "version": "17.0.8",
       "id": "canva-apply-brand",
       "name": "canva-apply-brand",
       "summary_zh": "按品牌规范调整 Canva 设计。",
@@ -1034,7 +1188,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "canva",
-      "version": "17.0.5",
+      "version": "17.0.8",
       "id": "canva-instagram-post",
       "name": "canva-instagram-post",
       "summary_zh": "生成可编辑的社交媒体图文版式。",
@@ -1043,7 +1197,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "canva",
-      "version": "17.0.5",
+      "version": "17.0.8",
       "id": "canva-social-media-campaign",
       "name": "canva-social-media-campaign",
       "summary_zh": "规划社交平台系列图文与发布素材。",
@@ -1052,7 +1206,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "canva",
-      "version": "17.0.5",
+      "version": "17.0.8",
       "id": "canva-thumbnail-maker",
       "name": "canva-thumbnail-maker",
       "summary_zh": "为视频和文章制作缩略图。",
@@ -1241,7 +1395,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-3d-transforms",
       "name": "figma-3d-transforms",
       "summary_zh": "在 Figma 中调整图层的三维变换效果。",
@@ -1250,7 +1404,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-add-prototyping",
       "name": "figma-add-prototyping",
       "summary_zh": "为 Figma 设计添加交互原型和跳转。",
@@ -1259,7 +1413,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-code-connect",
       "name": "figma-code-connect",
       "summary_zh": "对齐设计组件与代码组件的映射。",
@@ -1268,7 +1422,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-code-workflows",
       "name": "figma-code-workflows",
       "summary_zh": "将本地页面或代码产物导入设计文件。",
@@ -1277,7 +1431,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-create-new-file",
       "name": "figma-create-new-file",
       "summary_zh": "新建设计文件并整理起始结构。",
@@ -1286,7 +1440,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-design-to-code",
       "name": "figma-design-to-code",
       "summary_zh": "根据设计文件实现页面或组件。",
@@ -1295,7 +1449,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-generate-design",
       "name": "figma-generate-design",
       "summary_zh": "在 Figma 中生成和调整界面设计。",
@@ -1304,7 +1458,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-generate-diagram",
       "name": "figma-generate-diagram",
       "summary_zh": "用图表说明结构、关系和流程。",
@@ -1313,7 +1467,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-generate-library",
       "name": "figma-generate-library",
       "summary_zh": "构建设计系统与可复用组件库。",
@@ -1322,7 +1476,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-generative-plugins",
       "name": "figma-generative-plugins",
       "summary_zh": "使用 Figma 的生成式插件能力。",
@@ -1331,7 +1485,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-implement-motion",
       "name": "figma-implement-motion",
       "summary_zh": "将设计动效转化为可实现的动画。",
@@ -1340,7 +1494,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-shaders",
       "name": "figma-shaders",
       "summary_zh": "为设计元素处理着色器效果。",
@@ -1349,7 +1503,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-spec",
       "name": "figma-spec",
       "summary_zh": "编写和审阅设计规格。",
@@ -1358,7 +1512,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-swiftui",
       "name": "figma-swiftui",
       "summary_zh": "处理 SwiftUI 与 Figma 设计之间的转换。",
@@ -1367,7 +1521,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-use",
       "name": "figma-use",
       "summary_zh": "在 Figma 设计文件中执行编辑。",
@@ -1376,7 +1530,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-use-figjam",
       "name": "figma-use-figjam",
       "summary_zh": "编辑 FigJam 白板。",
@@ -1385,7 +1539,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-use-motion",
       "name": "figma-use-motion",
       "summary_zh": "操作 Figma 动画和动态设计。",
@@ -1394,7 +1548,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-use-slides",
       "name": "figma-use-slides",
       "summary_zh": "编辑 Figma Slides 演示。",
@@ -1403,7 +1557,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "26.0.0",
+      "version": "28.0.0",
       "id": "figma-weave-workflows",
       "name": "figma-weave-workflows",
       "summary_zh": "在 Figma Weave 中设计和编辑多步骤 AI 工作流。",
@@ -1452,6 +1606,33 @@
       "id": "google-slides",
       "name": "google-slides",
       "summary_zh": "编辑 Google 演示文稿。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "health",
+      "version": "0.1.7",
+      "id": "health",
+      "name": "health",
+      "summary_zh": "整理与个人健康问题相关的已连接资料。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "meshy",
+      "version": "1.2.0",
+      "id": "meshy-3d-generation",
+      "name": "meshy-3d-generation",
+      "summary_zh": "通过 Meshy 将文字或图片转换为三维模型。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "meshy",
+      "version": "1.2.0",
+      "id": "meshy-3d-printing",
+      "name": "meshy-3d-printing",
+      "summary_zh": "为 3D 打印准备 Meshy 模型并检查打印条件。",
       "listed_in_session": true
     },
     {
@@ -1700,7 +1881,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "pages",
-      "version": "0.1.47",
+      "version": "0.1.50",
       "id": "maintain-space",
       "name": "maintain-space",
       "summary_zh": "根据新资料更新已有 Pages 空间。",
@@ -1709,7 +1890,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "pages",
-      "version": "0.1.47",
+      "version": "0.1.50",
       "id": "manage-schedules",
       "name": "manage-schedules",
       "summary_zh": "管理页面相关的计划任务。",
@@ -1718,7 +1899,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "pages",
-      "version": "0.1.47",
+      "version": "0.1.50",
       "id": "organize-space",
       "name": "organize-space",
       "summary_zh": "整理空间的页面结构和导航。",
@@ -1727,7 +1908,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "pages",
-      "version": "0.1.47",
+      "version": "0.1.50",
       "id": "page-comments",
       "name": "page-comments",
       "summary_zh": "查看和处理 Pages 页面评论。",
@@ -1736,7 +1917,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "pages",
-      "version": "0.1.47",
+      "version": "0.1.50",
       "id": "write-page",
       "name": "write-page",
       "summary_zh": "撰写和更新 Pages 内容。",
@@ -1745,7 +1926,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "plugin-management",
-      "version": "0.1.0",
+      "version": "0.1.2-proactive.1",
       "id": "plugin-management",
       "name": "plugin-management",
       "summary_zh": "查找插件并管理连接设置。",
@@ -1754,7 +1935,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-best-practices",
       "name": "remotion-best-practices",
       "summary_zh": "按短片制作环节选择 Remotion 工作流。",
@@ -1763,7 +1944,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-captions",
       "name": "remotion-captions",
       "summary_zh": "将转录结果显示为时间同步字幕。",
@@ -1772,7 +1953,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-create",
       "name": "remotion-create",
       "summary_zh": "创建基于 React 的 Remotion 视频。",
@@ -1781,7 +1962,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-docs",
       "name": "remotion-docs",
       "summary_zh": "查询 Remotion 的开发文档。",
@@ -1790,7 +1971,16 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
+      "id": "remotion-elements",
+      "name": "remotion-elements",
+      "summary_zh": "查找并使用 Remotion 视频中的可复用元素。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "remotion",
+      "version": "4.0.557",
       "id": "remotion-interactivity",
       "name": "remotion-interactivity",
       "summary_zh": "为视频相关页面安排交互。",
@@ -1799,7 +1989,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-license",
       "name": "remotion-license",
       "summary_zh": "查阅 Remotion 的许可与适用条件。",
@@ -1808,7 +1998,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-maps",
       "name": "remotion-maps",
       "summary_zh": "制作地图元素及其动画。",
@@ -1817,7 +2007,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-markup",
       "name": "remotion-markup",
       "summary_zh": "编排画面、动效与转场。",
@@ -1826,7 +2016,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-multimedia",
       "name": "remotion-multimedia",
       "summary_zh": "通过 Mediabunny 读取或处理媒体。",
@@ -1835,7 +2025,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-render",
       "name": "remotion-render",
       "summary_zh": "将视频工程渲染为成品。",
@@ -1844,7 +2034,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-saas",
       "name": "remotion-saas",
       "summary_zh": "构建带视频生成能力的服务。",
@@ -1853,7 +2043,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-studio",
       "name": "remotion-studio",
       "summary_zh": "在 Remotion Studio 预览作品。",
@@ -1862,7 +2052,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "remotion",
-      "version": "4.0.544",
+      "version": "4.0.557",
       "id": "remotion-upgrade",
       "name": "remotion-upgrade",
       "summary_zh": "升级 Remotion 相关依赖。",
@@ -2024,7 +2214,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "video-tool",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "id": "video-understanding",
       "name": "video-understanding",
       "summary_zh": "查看视频画面和声音，按时间点整理内容。",
@@ -2033,7 +2223,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "visualize",
-      "version": "1.0.131",
+      "version": "1.1.1",
       "id": "visualize",
       "name": "visualize",
       "summary_zh": "创建支持交互的可视化图表与讲解工具。",
@@ -2042,7 +2232,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "work-pets",
-      "version": "0.1.6",
+      "version": "0.1.10",
       "id": "create-pet",
       "name": "create-pet",
       "summary_zh": "创建和预览工作区动画宠物。",
@@ -2051,7 +2241,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "work-pets",
-      "version": "0.1.6",
+      "version": "0.1.10",
       "id": "pets",
       "name": "pets",
       "summary_zh": "查找、选择和管理已安装宠物。",
@@ -2060,7 +2250,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "work-pets",
-      "version": "0.1.6",
+      "version": "0.1.10",
       "id": "update-pet",
       "name": "update-pet",
       "summary_zh": "修改宠物设计与动画资源。",
@@ -2069,7 +2259,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "documents",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "documents",
       "name": "documents",
       "summary_zh": "创建和修改 Word 文档、批注和修订。",
@@ -2078,7 +2268,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "pdf",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "pdf",
       "name": "pdf",
       "summary_zh": "生成、读取、渲染并核对 PDF 文件。",
@@ -2087,7 +2277,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "presentations",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "presentations",
       "name": "Presentations",
       "summary_zh": "创建、阅读和编辑演示文稿。",
@@ -2096,7 +2286,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "spreadsheets",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "excel-live-control",
       "name": "excel-live-control",
       "summary_zh": "操作已打开的 Microsoft Excel 工作簿。",
@@ -2105,7 +2295,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "spreadsheets",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "spreadsheets",
       "name": "Spreadsheets",
       "summary_zh": "创建、分析或修改电子表格。",
@@ -2114,7 +2304,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "template-creator",
-      "version": "26.1213.12000",
+      "version": "26.1221.11919",
       "id": "template-creator",
       "name": "template-creator",
       "summary_zh": "从现有样式和内容创建可复用的办公文档模板。",
@@ -2417,12 +2607,12 @@
     },
     {
       "id": "career-ops",
-      "skill_files": 11,
+      "skill_files": 19,
       "summary_zh": "求职准备与申请管理。"
     },
     {
       "id": "claude-seo",
-      "skill_files": 40,
+      "skill_files": 78,
       "summary_zh": "网站技术审查与内容可发现性。"
     },
     {
@@ -2437,7 +2627,7 @@
     },
     {
       "id": "egm-workbench",
-      "skill_files": 8,
+      "skill_files": 9,
       "summary_zh": "EGM 设计规格和评审工作流。"
     },
     {
@@ -2452,7 +2642,7 @@
     },
     {
       "id": "github-top200-20261118",
-      "skill_files": 268,
+      "skill_files": 322,
       "summary_zh": "GitHub 工作流选集；本地文件数与排名条目数口径不同。"
     },
     {
@@ -2492,12 +2682,12 @@
     },
     {
       "id": "skill-management",
-      "skill_files": 1410,
+      "skill_files": 1687,
       "summary_zh": "历史管理快照和备份，含重复文件。"
     },
     {
       "id": "taste-skill",
-      "skill_files": 1,
+      "skill_files": 16,
       "summary_zh": "网页视觉设计。"
     },
     {

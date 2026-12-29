@@ -2,15 +2,15 @@
 
 [简体中文](CATALOG.md) · English
 
-Snapshot from 2026-12-14. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
+Snapshot from 2026-12-29. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
 
 | Source | Count | Scope |
 | --- | --- | --- |
-| Personal skill directory | 112 entries | 88 individually enabled and 24 routed through 7 workbenches. 86 appeared in the session. |
+| Personal skill directory | 129 entries | 105 individually enabled and 24 routed through 7 workbenches. 103 appeared in the session. |
 | System | 7 entries | 4 appeared in the session. |
-| Plugin skills in session | 107 | Provided by 21 plugins. |
-| Other plugin cache entries | 53 | May include another version of a skill listed elsewhere. |
-| Local reference library | 22 collections | 2,827 SKILL.md files including snapshots and copies. |
+| Plugin skills in session | 112 | Provided by 24 plugins. |
+| Other plugin cache entries | 54 | May include another version of a skill listed elsewhere. |
+| Local reference library | 22 collections | 3,220 SKILL.md files including snapshots and copies. |
 
 Personal entries count once at the top level. Plugin entries are counted by provider, plugin, version, and skill directory. Reference counts exclude Git objects and directory links. Some entries overlap across rows.
 
@@ -21,11 +21,13 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | Skill | Purpose | Availability |
 | --- | --- | --- |
 | `3d-printing` | Check meshes, fit dimensions, and settings before slicing. | Via `cad-printing-workbench` |
+| `arduino-cli-skill` | Select board options and compile Arduino and ESP32 sketches. | Listed in session |
 | `betaflight` | Review civilian FPV flight-controller settings and logs. | Listed in session |
 | `building-simulink-models` | Build Simulink, Stateflow, or Simscape models and connect their components. | Listed in session |
 | `cad` | Model parametric parts, assemblies, and 2D profiles with build123d. | Listed in session |
 | `cad-printing-workbench` | Select CadQuery modeling or mesh preparation for 3D printing. | Listed in session |
 | `cadquery-llm` | Write CadQuery solid models and check workplanes, fillets, and exports. | Via `cad-printing-workbench` |
+| `easyeda-cli` | Look up EasyEDA Pro editor commands, inspect projects and export design files. | Listed in session |
 | `easyeda-eprj3` | Generate EasyEDA Pro schematic and PCB projects from structured design data. | Listed in session |
 | `easyeda-format-skill` | Read and generate EasyEDA Pro symbols, footprints, and design data. | Listed in session |
 | `embedded-systems` | Write microcontroller firmware and analyze RTOS scheduling, power, and peripherals. | Listed in session |
@@ -36,6 +38,7 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | `ros2` | Organize ROS 2 nodes, communication interfaces, and runtime configuration. | Listed in session |
 | `simulating-simulink-models` | Set up and batch-run Simulink simulations with SimulationInput. | Listed in session |
 | `simulink-arrange-model-layout` | Arrange Simulink subsystems, overlapping blocks and connections. | Listed in session |
+| `solidworks-automation` | Work with SOLIDWORKS parts, assemblies, drawings and STEP exports. | Listed in session |
 | `tf2-transforms` | Check ROS 2 coordinate frames and TF2 transforms. | Listed in session |
 | `uncertainty-and-units` | Convert engineering units, check dimensions and propagate measurement uncertainty. | Listed in session |
 
@@ -45,6 +48,7 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | --- | --- | --- |
 | `anatomy` | Explain a device's structure and operation with an interactive isometric diagram. | Listed in session |
 | `apple-design` | Review navigation, controls and interactions for Apple platforms. | Listed in session |
+| `awesome-design-md` | Look up brand color palettes, typography and layout conventions. | Listed in session |
 | `baoyu-cover-image` | Choose a layout, palette, and illustration style for an article cover. | Listed in session |
 | `baoyu-infographic` | Turn data or an article into an infographic with an appropriate visual structure. | Listed in session |
 | `canvas-design` | Design posters and flat artwork for PNG or PDF export. | Listed in session |
@@ -57,22 +61,28 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | `frontend-workbench` | Select design or implementation workflows for web, mobile, or desktop interfaces. | Listed in session |
 | `game-studio-workbench` | Write game design documents, plan milestones, and define quality checks. | Listed in session |
 | `hallmark` | Design websites and pages with a consistent visual style. | Listed in session |
+| `hyperframes` | Render HTML animation, product walkthroughs and dashboards as MP4 video. | Listed in session |
 | `impeccable` | Improve frontend layout, interactions, accessibility, and visual details. | Listed in session |
+| `jianying-create` | Use the official Jianying service to locate projects, trim speech, edit and export video. | Listed in session |
 | `lemo-opuscar` | Use code to plan a short film's style, shots, and timeline. | Listed in session |
 | `mod-any-game` | Plan, build, and verify mods for a PC game the user owns. | Listed in session |
 | `mono-color` | Design one-color or two-color posters, covers, and illustrations. | Listed in session |
+| `open-design` | Browse locally previewable page, poster and presentation templates. | Listed in session |
+| `openmontage` | Trim and assemble screen recordings into an MP4 using a shot list. | Listed in session |
 | `pixelfx` | Create pixel effects, inspect sprite animation, and export sprite sheets. | Listed in session |
 | `sprite-gen` | Create 2D game sprites, animation sheets, recolors, and transparent assets. | Listed in session |
 | `taste-skill` | Improve a web page's visual hierarchy with type, composition, and spacing. | Via `frontend-workbench` |
 | `ui-ux-pro-max` | Define responsive UI colors, components, typography, and accessibility. | Via `frontend-workbench` |
 | `unslop` | Adapt a page's style, structure, and components to the product's content. | Listed in session |
 | `video-production-workbench` | Plan shots, organize recordings, add captions, and select editing and export tools. | Listed in session |
+| `voicestudio` | Create voiceovers, transcribe recordings and produce timed SRT captions locally. | Listed in session |
 
 ### Software engineering and automation
 
 | Skill | Purpose | Availability |
 | --- | --- | --- |
 | `agent-browser` | Run browser actions and interaction tests from the command line. | Via `browser-workbench` |
+| `archify` | Render architecture and workflow diagrams from JSON as standalone HTML. | Listed in session |
 | `browser-skill` | Operate and test websites in an existing Chromium session. | Listed in session |
 | `browser-workbench` | Choose a workflow for browser tasks, local web tests, or screenshots. | Listed in session |
 | `code-simplification` | Simplify code while preserving its behavior. | Listed in session |
@@ -89,10 +99,14 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | `mattpocock-skills` | Find Matt Pocock's workflows for specs, debugging, testing, and review. | Via `engineering-workflow` |
 | `ponytail` | Solve a development task with a small, verifiable change. | Listed in session |
 | `pstack` | Restate goals, clarify terminology, define acceptance checks and refine project instructions. | Listed in session |
+| `public-apis` | Filter public data APIs by topic, key requirements and HTTPS support. | Listed in session |
 | `python-pro` | Write Python applications with typing, asynchronous work, and error handling. | Listed in session |
+| `reverse-engineer-anything` | Identify the file format and processor architecture of authorized binaries offline. | Listed in session |
+| `rtk` | Condense repetitive logs and identify important command errors. | Listed in session |
 | `security-audit` | Review defensive measures in code and APIs and identify fixes. | Listed in session |
 | `setup-matt-pocock-skills` | Set up issue tracking, labels, and documentation for Matt Pocock's workflows. | Via `engineering-workflow` |
 | `software-engineering-guides` | Consult guides to FastAPI, Rust, requirements, integration, architecture and deployment. | Listed in session |
+| `spec-kit` | Find templates for requirements, implementation plans and task lists. | Listed in session |
 | `spec-miner` | Trace features, business rules and edge cases to code and test locations. | Listed in session |
 | `sql-pro` | Build reporting queries and review joins, window functions, indexes and query plans. | Listed in session |
 | `tdd` | Reproduce a failure with a test, implement the change, and refactor. | Via `engineering-workflow` |
@@ -110,8 +124,10 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | Skill | Purpose | Availability |
 | --- | --- | --- |
 | `agent-reach` | Find public material across social, video, and developer platforms. | Via `research-workbench` |
+| `awesome-resources` | Find curated lists of open resources for robotics, electronics and software projects. | Listed in session |
 | `baoyu-format-markdown` | Check Chinese and English spacing and bold punctuation in a separate Markdown copy. | Listed in session |
 | `baoyu-markdown-to-html` | Render Markdown as HTML for channels such as WeChat Official Accounts. | Listed in session |
+| `build-your-own-x` | Find hands-on tutorials for building compilers, physics engines and renderers. | Listed in session |
 | `career-ops` | Review job requirements, tailor a résumé, and organize applications. | Listed in session |
 | `caveman` | Use a terse technical answer style when requested. | Listed in session |
 | `claude-seo` | Review site structure, indexing, content, and search visibility. | Listed in session |
@@ -129,6 +145,7 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | `image-to-editable-ppt` | Reconstruct editable slides from screenshots or a PDF. | Listed in session |
 | `last30days` | Summarize public discussion and trends from the past month. | Via `research-workbench` |
 | `literature-review` | Find, screen, and synthesize research papers for a question. | Listed in session |
+| `mineru` | Extract text, tables and equations from scanned pages and two-column papers. | Listed in session |
 | `office-workflow-workbench` | Select a workflow for minutes, spreadsheets, slides, or shared documents. | Listed in session |
 | `pandas-pro` | Clean sensor logs, join CSV or Excel data and check keys, missing values and timestamps. | Listed in session |
 | `planning-coach` | Clarify a complex task with questions or a written plan. | Listed in session |
@@ -178,7 +195,18 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>canva · 17.0.5 (4 entries)</summary>
+<summary>audiogen · 1.0.25 (1 entries)</summary>
+
+Provider `openai-curated-remote`.
+
+| Skill | Purpose |
+| --- | --- |
+| `generate-audio` | Generate speech, music or sound effects from a description. |
+
+</details>
+
+<details>
+<summary>canva · 17.0.8 (4 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -222,7 +250,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>computer-use · 26.1209.41427 (1 entries)</summary>
+<summary>computer-use · 26.1218.102019 (1 entries)</summary>
 
 Provider `openai-bundled`.
 
@@ -233,7 +261,7 @@ Provider `openai-bundled`.
 </details>
 
 <details>
-<summary>documents · 26.1213.12000 (1 entries)</summary>
+<summary>documents · 26.1221.11919 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -244,7 +272,7 @@ Provider `openai-primary-runtime`.
 </details>
 
 <details>
-<summary>figma · 26.0.0 (19 entries)</summary>
+<summary>figma · 28.0.0 (19 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -288,6 +316,17 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
+<summary>health · 0.1.7 (1 entries)</summary>
+
+Provider `openai-curated-remote`.
+
+| Skill | Purpose |
+| --- | --- |
+| `health` | Organize connected information relevant to personal health questions. |
+
+</details>
+
+<details>
 <summary>jianying-mcp · 0.2.0 (1 entries)</summary>
 
 Provider `jianying-local-plugins`.
@@ -295,6 +334,18 @@ Provider `jianying-local-plugins`.
 | Skill | Purpose |
 | --- | --- |
 | `jianying-sound-design` | Add sound effects and organize audio tracks in an existing Windows Jianying draft. |
+
+</details>
+
+<details>
+<summary>meshy · 1.2.0 (2 entries)</summary>
+
+Provider `openai-curated-remote`.
+
+| Skill | Purpose |
+| --- | --- |
+| `meshy-3d-generation` | Generate 3D models with Meshy from text or images. |
+| `meshy-3d-printing` | Prepare Meshy models for 3D printing and review print requirements. |
 
 </details>
 
@@ -316,7 +367,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>pages · 0.1.47 (5 entries)</summary>
+<summary>pages · 0.1.50 (5 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -331,7 +382,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>pdf · 26.1213.12000 (1 entries)</summary>
+<summary>pdf · 26.1221.11919 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -342,7 +393,7 @@ Provider `openai-primary-runtime`.
 </details>
 
 <details>
-<summary>plugin-management · 0.1.0 (1 entries)</summary>
+<summary>plugin-management · 0.1.2-proactive.1 (1 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -353,7 +404,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>presentations · 26.1213.12000 (1 entries)</summary>
+<summary>presentations · 26.1221.11919 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -364,7 +415,7 @@ Provider `openai-primary-runtime`.
 </details>
 
 <details>
-<summary>remotion · 4.0.544 (13 entries)</summary>
+<summary>remotion · 4.0.557 (14 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -374,6 +425,7 @@ Provider `openai-curated-remote`.
 | `remotion-captions` | Display transcriptions as synchronized captions. |
 | `remotion-create` | Create a React-based Remotion video. |
 | `remotion-docs` | Find Remotion documentation. |
+| `remotion-elements` | Find and use reusable elements in Remotion videos. |
 | `remotion-interactivity` | Add interactions to a video-related page. |
 | `remotion-license` | Check Remotion licensing requirements. |
 | `remotion-maps` | Build and animate map elements. |
@@ -399,7 +451,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>spreadsheets · 26.1213.12000 (2 entries)</summary>
+<summary>spreadsheets · 26.1221.11919 (2 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -436,7 +488,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>template-creator · 26.1213.12000 (1 entries)</summary>
+<summary>template-creator · 26.1221.11919 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -447,7 +499,7 @@ Provider `openai-primary-runtime`.
 </details>
 
 <details>
-<summary>video-tool · 0.3.5 (1 entries)</summary>
+<summary>video-tool · 0.3.6 (1 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -458,7 +510,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>visualize · 1.0.131 (1 entries)</summary>
+<summary>visualize · 1.1.1 (1 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -469,7 +521,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>work-pets · 0.1.6 (3 entries)</summary>
+<summary>work-pets · 0.1.10 (3 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -548,6 +600,17 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
+<summary>plan · 0.45.2 (1 entries)</summary>
+
+Provider `openai-bundled`.
+
+| Skill | Purpose |
+| --- | --- |
+| `plan` | Break a task into steps and track progress. |
+
+</details>
+
+<details>
 <summary>robotics-lab · 0.1.0 (10 entries)</summary>
 
 Provider `personal`.
@@ -568,7 +631,7 @@ Provider `personal`.
 </details>
 
 <details>
-<summary>visualize · 1.0.132 (1 entries)</summary>
+<summary>visualize · 1.1.1 (1 entries)</summary>
 
 Provider `openai-bundled`.
 
@@ -583,14 +646,14 @@ Provider `openai-bundled`.
 | Collection | SKILL.md files | Contents |
 | --- | --- | --- |
 | `agent-reach` | 1 | Research across platforms. |
-| `career-ops` | 11 | Job search and applications. |
-| `claude-seo` | 40 | Technical website reviews and search visibility. |
+| `career-ops` | 19 | Job search and applications. |
+| `claude-seo` | 78 | Technical website reviews and search visibility. |
 | `cybersecurity-skills` | 818 | Defensive security reference collection. The inventory records its size. |
 | `domain-skills-10k-20261118` | 89 | Selected engineering, research, and office workflows. |
-| `egm-workbench` | 8 | EGM design specifications and reviews. |
+| `egm-workbench` | 9 | EGM design specifications and reviews. |
 | `elaya-design` | 2 | Visual and interface design. |
 | `game-studio-workbench` | 78 | Game design, production, and project management. |
-| `github-top200-20261118` | 268 | Selected GitHub workflows. The local file count and ranking count use different scopes. |
+| `github-top200-20261118` | 322 | Selected GitHub workflows. The local file count and ranking count use different scopes. |
 | `humanizer` | 1 | Writing and natural-language editing. |
 | `imagegen-skills` | 4 | Image generation and design. |
 | `last30days` | 1 | Recent research across platforms. |
@@ -598,8 +661,8 @@ Provider `openai-bundled`.
 | `mattpocock-skills` | 39 | Software engineering, testing, and review. |
 | `pixelfx` | 1 | Pixel animation and effects. |
 | `pstack-codex-20261214` | 8 | Reference workflows for restating goals, verifying results and writing project instructions. |
-| `skill-management` | 1410 | Historical snapshots and backups, including duplicates. |
-| `taste-skill` | 1 | Visual design for websites. |
+| `skill-management` | 1687 | Historical snapshots and backups, including duplicates. |
+| `taste-skill` | 16 | Visual design for websites. |
 | `taste-skill-classics` | 7 | Additional visual design workflows. |
 | `thinkrail-workbench` | 14 | Requirements, specifications, and engineering collaboration. |
 | `ui-ux-pro-max` | 14 | UI design systems and cross-platform references. |

@@ -1,0 +1,4 @@
+source,in,out,caption
+calibration.mp4,0,2.500,Increase the load and record the voltage.
+calibration.mp4,2.500,3.750,
+calibration.mp4,3.750,7.500,Voltage rises by about 0.500 mV per newton.

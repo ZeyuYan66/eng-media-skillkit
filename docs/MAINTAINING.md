@@ -2,6 +2,16 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.3.0 · 2026-12-29
+
+[下载 v1.3.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip) · [82 个可安装技能](SKILLS.md) · [安装与升级](../README.md)
+
+- 可选择工科 20 个或剪辑 7 个技能，两组可以合并。用 `--dry-run` 预览安装、更新或卸载。卸载时不再创建原本不存在的目录，离线索引不完整时提示重新解压。
+- 新增 [sensor-log-check](../skills/sensor-log-check/SKILL.md)，按原顺序核对相邻采样时刻和指定数据列。支持秒、毫秒、微秒以及已知采样率。
+- [lab-demo-edit](../skills/lab-demo-edit/SKILL.md) 支持只预览和用 FFprobe 检查实际视频长度。空字幕不会生成空 SRT。附双语镜头表和同一段 7.5 秒视频的两份字幕。
+- [嘉立创 EDA 格式技能](../skills/easyeda-format-skill/SKILL.md)更新到上游 1.5.0 中文版。增加整份文档校验和分压器示例，保留对分隔符、行尾及图元类型的校验修复。
+- 环境目录增加 17 个个人入口，核对了 89 个领域模块。离线包内的文本统一使用 LF，媒体和 CAD 文件按原字节保留。v1.2.0 的少量文本因换行规范化也会显示有更新。
+
 ## v1.2.0 · 2026-12-14
 
 - 现在通过独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 发布。旧仓库中的文件和历史下载继续保留。[v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)
@@ -61,11 +71,11 @@ python tools/render_sources.py
 python tools/render_english.py
 python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.2.0 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
+python tools/build_release.py 1.3.0 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.3.0.zip --skills 82
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.2.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.2.0.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)中该版本所在行对照。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.3.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.3.0.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)中该版本所在行对照。
 
 ## 处理安装冲突
 

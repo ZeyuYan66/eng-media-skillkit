@@ -14,3 +14,13 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,codec_type,widt
 ```
 
 The sample creates captions without media files. With real footage, use the actual filenames and keep each out point within its source clip.
+
+## Check cuts against local footage
+
+Run this command from the skill folder with your own paths. Omit `--srt` to preview the timeline. If every caption is blank, the script explains how to preview and leaves the output path unused.
+
+```sh
+python scripts/timeline.py "/project/shots.csv" --media-dir "/project/clips" --srt "/project/cut.srt"
+```
+
+With `--media-dir`, each `source` must be a relative path inside that directory. FFprobe checks the duration of the first video track. Fix missing files, unknown video durations and out-of-range cuts before exporting. A longer audio track does not extend the picture. Check frame boundaries in your editor.

@@ -1,0 +1,10 @@
+time_ms,load_N,mode
+0,0.0,start
+10,0.1,loading
+20,0.2,loading
+20,0.2,loading
+50,0.5,loading
+60,0.6,loading
+55,0.55,loading
+65,,loading
+75,0.75,end

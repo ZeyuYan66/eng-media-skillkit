@@ -34,6 +34,9 @@ class GuideTests(unittest.TestCase):
                 if name.startswith("README"):
                     self.assertIn("](docs/SKILLS.md)", text)
                     self.assertIn("install.py list --search", text)
+                    for snippet in ("--profile engineering", "--profile video", "--dry-run",
+                                    "sensor-log-check/scripts/check_log.py", "--media-dir docs/examples"):
+                        self.assertIn(snippet, text)
 
     def test_bilingual_index_matches_the_shipped_skills(self):
         text = (ROOT / "docs/SKILLS.md").read_text(encoding="utf-8")
@@ -45,7 +48,9 @@ class GuideTests(unittest.TestCase):
 
     def test_local_links_in_extracted_guides(self):
         for name in ("README.md", "README.en.md", "docs/SKILLS.md", "THIRD_PARTY.md", "THIRD_PARTY.en.md",
-                     "docs/MAINTAINING.md", "docs/MAINTAINING.en.md", "docs/DATA-EXAMPLES.md"):
+                     "docs/MAINTAINING.md", "docs/MAINTAINING.en.md", "docs/DATA-EXAMPLES.md",
+                     "skills/lab-demo-edit/SKILL.md", "skills/lab-demo-edit/references/guide.en.md",
+                     "skills/sensor-log-check/SKILL.md", "skills/sensor-log-check/references/guide.en.md"):
             guide = ROOT / name
             for link in re.findall(r"\]\(([^)]+)\)", guide.read_text(encoding="utf-8")):
                 url = urlsplit(link)

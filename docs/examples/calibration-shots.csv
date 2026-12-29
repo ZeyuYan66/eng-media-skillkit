@@ -1,0 +1,4 @@
+source,in,out,caption
+calibration.mp4,0,2.500,逐级加载，记录传感器的输出电压
+calibration.mp4,2.500,3.750,
+calibration.mp4,3.750,7.500,每增加 1 N，输出电压约增加 0.500 mV

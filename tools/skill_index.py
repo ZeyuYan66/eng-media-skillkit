@@ -1,6 +1,7 @@
 """Build the bilingual index from the offline bundle, independent of the host inventory."""
 
 import argparse
+import importlib.util
 import json
 from pathlib import Path
 
@@ -12,8 +13,12 @@ ORIGINAL = {
         "Plan an engineering project from CAD and lab data through the final presentation.",
     ),
     "lab-demo-edit": (
-        "把实验镜头表换算成剪辑时间线，导出剪映可用的 SRT 字幕。",
-        "Turn a lab shot list into timed captions and export SRT subtitles for CapCut.",
+        "预览实验镜头表，核对视频时长，导出剪映可用的 SRT 字幕。",
+        "Preview a shot list, check video durations and export SRT subtitles for CapCut.",
+    ),
+    "sensor-log-check": (
+        "检查传感器和串口 CSV 的采样率、时间戳和缺失读数。",
+        "Check sensor CSV sampling rates, repeated timestamps, gaps and missing readings.",
     ),
 }
 
@@ -25,7 +30,7 @@ GROUPS = {
     "电子与机器人 · Electronics and robotics":
         "easyeda-format-skill embedded-systems pcb robot-perception robot-simulation ros2 tf2-transforms",
     "实验与数据分析 · Experiments and data analysis":
-        "experimental-design statistical-power uncertainty-and-units pandas-pro statistical-analysis sql-pro",
+        "sensor-log-check experimental-design statistical-power uncertainty-and-units pandas-pro statistical-analysis sql-pro",
     "视频剪辑与动效 · Video editing and motion":
         "capcut-edit ffmpeg video-edit slack-gif-creator openmotion-bilingual-captions "
         "openmotion-caption-styling openmotion-storyboard-to-motion gsap-core gsap-performance",
@@ -76,30 +81,45 @@ def render():
     files = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
     if files != index.keys():
         raise ValueError(f"Index and on-disk skills differ: {sorted(files ^ index.keys())}")
+    # The installer is also usable by itself. Import its profile definitions only
+    # while rendering this page, never when searching the index from install.py.
+    spec = importlib.util.spec_from_file_location("installer", ROOT / "install.py")
+    installer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(installer)
+    profiles = {}
+    for profile, members in installer.PROFILES.items():
+        for member in members:
+            if member not in index or member in profiles:
+                raise ValueError(f"Unknown or duplicate profile member: {member}")
+            profiles[member] = profile
     lines = [
         f"# {len(index)} 个可安装技能 · {len(index)} installable skills",
         "",
         "[中文安装说明](../README.md) · [English setup](../README.en.md)",
         "",
-        "按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。下例只安装绘图和实验剪辑两个技能。"
+        "按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。选装列的 engineering 表示工科，video 表示剪辑。"
+        "标为「—」的技能可单独安装或随全包安装。"
         "部分任务还需安装对应软件，参见[工具依赖](../THIRD_PARTY.md)。",
         "",
-        "Use Ctrl+F or ⌘F to find a task. Select a name to read its guide. The example installs "
-        "just the plotting and lab editing skills. Some workflows need "
+        "Use Ctrl+F or ⌘F to find a task. Select a name to read its guide. Entries marked “—” "
+        "are available individually or with the full kit. Some workflows need "
         "[additional software](../THIRD_PARTY.en.md).",
         "",
         "```sh",
         "python install.py list --search 字幕",
         "python install.py list --search CAD",
+        "python install.py list --profile engineering",
+        "python install.py list --profile video",
+        "python install.py install --profile engineering --profile video --dry-run",
         "python install.py install --skill academic-plotting --skill lab-demo-edit",
         "```",
         "",
     ]
     for group, names in GROUPS.items():
-        lines.extend([f"## {group}", "", "| Skill | 用途 | Purpose |", "| --- | --- | --- |"])
+        lines.extend([f"## {group}", "", "| Skill | 用途 | Purpose | 选装 · Profile |", "| --- | --- | --- | --- |"])
         for name in names.split():
             _, zh, en = index[name]
-            lines.append(f"| [{name}](../skills/{name}/SKILL.md) | {zh} | {en} |")
+            lines.append(f"| [{name}](../skills/{name}/SKILL.md) | {zh} | {en} | {profiles.get(name, '—')} |")
         lines.append("")
     return "\n".join(lines)
 

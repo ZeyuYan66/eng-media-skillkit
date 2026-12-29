@@ -2,6 +2,16 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.3.0 · 2026-12-29
+
+[Download v1.3.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip) · [82 installable skills](SKILLS.md) · [Installation and upgrades](../README.en.md)
+
+- Choose 20 engineering skills, seven editing skills, or both. Preview installs, updates and removals with `--dry-run`. An uninstall leaves a missing destination untouched. Incomplete search indexes now prompt a fresh extraction.
+- [sensor-log-check](../skills/sensor-log-check/references/guide.en.md) checks adjacent timestamps and selected channels in recording order. Use seconds, milliseconds or microseconds and optionally supply the nominal sampling rate.
+- [lab-demo-edit](../skills/lab-demo-edit/references/guide.en.md) previews cuts and optionally checks them against local video tracks with FFprobe. Blank captions no longer create an empty SRT. Bilingual shot lists and subtitles accompany the 7.5-second example.
+- The EasyEDA format skill now uses the Chinese upstream 1.5.0 release, including the full document validator. A divider example exercises both checks. The kit retains fixes for record separators, line endings and type mismatches.
+- The inventory adds 17 personal entries and checks 89 domain modules. Packaged text now uses LF. Media and CAD files retain their exact bytes. A few older skills may show updates solely because of line endings.
+
 ## v1.2.0 · 2026-12-14
 
 - The kit now lives in its own public repository, [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit). Existing links and earlier downloads remain available. [v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)
@@ -61,11 +71,11 @@ python tools/render_sources.py
 python tools/render_english.py
 python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.2.0 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
+python tools/build_release.py 1.3.0 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.3.0.zip --skills 82
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.2.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.2.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.3.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.3.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 
