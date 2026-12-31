@@ -1,7 +1,8 @@
 ---
 name: industrial-brutalist-ui
 description: "Classic style skill, opt-in: it runs only when called by name. A hard mechanical look with Swiss type, rigid grids, extreme scale contrast and utilitarian colour."
-disable-model-invocation: true
+metadata:
+  disable-model-invocation: "true"
 ---
 
 # SKILL: Industrial Brutalism & Tactical Telemetry UI

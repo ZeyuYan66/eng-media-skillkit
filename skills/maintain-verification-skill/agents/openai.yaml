@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Maintain acceptance checks"
+  short_description: "Maintain acceptance checks with pstack"
+  default_prompt: "Use $maintain-verification-skill for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

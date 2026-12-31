@@ -24,3 +24,5 @@ python scripts/timeline.py "/project/shots.csv" --media-dir "/project/clips" --s
 ```
 
 With `--media-dir`, each `source` must be a relative path inside that directory. FFprobe checks the duration of the first video track. Fix missing files, unknown video durations and out-of-range cuts before exporting. A longer audio track does not extend the picture. Check frame boundaries in your editor.
+
+When FFmpeg stores a Matroska or WebM video end time in the track’s `DURATION` tag, the checker subtracts the video start offset if a direct duration is unavailable. Measure cuts from the start of the picture. A 1.000 s video allows an out point of 1.000 s and rejects 1.001 s even with a two-second audio track.

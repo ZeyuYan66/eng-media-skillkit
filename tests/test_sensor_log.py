@@ -66,6 +66,23 @@ class SensorLogTests(unittest.TestCase):
         self.assertEqual(report["reference_interval_ms"], 10)
         self.assertEqual(report["examples"]["long_interval"][0]["interval_ms"], 20)
 
+    def test_double_rate_is_reported_only_with_a_nominal_clock(self):
+        data = "time_ms,V\n0,1\n5,2\n10,3\n15,4\n"
+        self.assertEqual(self.check_csv(data, "--strict")["issues"], {})
+        report = self.check_csv(data, "--expected-hz", "100", "--strict", code=1)
+        self.assertEqual(report["issues"], {"short_interval": 3})
+        self.assertEqual(report["observed_hz"], 200)
+        self.assertEqual(report["examples"]["short_interval"][0]["interval_ms"], 5)
+        # Modest jitter and a gap exactly 1.5 periods long are allowed.
+        self.assertEqual(self.check_csv("t_ms,V\n0,1\n7,2\n22,3\n",
+                                        "--expected-hz", "100")["issues"], {})
+
+    def test_explicit_clock_suffix_cannot_silently_change_scale(self):
+        data = "device_MS,V\n0,1\n10,2\n"
+        self.check_csv(data, "--time-column", "device_MS", "--unit", "s", code=2)
+        self.assertEqual(self.check_csv(data, "--time-column", "device_MS",
+                                       "--unit", "ms")["observed_hz"], 100)
+
     def test_no_positive_interval_has_no_rate_and_findings_are_bounded(self):
         report = self.check_csv("time_ms\n" + "0\n" * 22, "--strict", code=1)
         self.assertEqual(report["issues"], {"duplicate_time": 21})

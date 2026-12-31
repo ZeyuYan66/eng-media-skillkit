@@ -11,6 +11,15 @@
       "notes": "保留原文及随附资源。"
     },
     {
+      "name": "bro",
+      "path": "skills/bro",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/bro",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "把上一条回复改成通俗短句，保留数字和风险。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
       "name": "cadquery-llm",
       "path": "skills/cadquery-llm",
       "license": "Apache-2.0",
@@ -38,13 +47,31 @@
       "notes": "保留原文及随附资源。"
     },
     {
+      "name": "correct",
+      "path": "skills/correct",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "复盘反复出现的错误，用反例和回归检查预防复发。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
+      "name": "create-verification-skill",
+      "path": "skills/create-verification-skill",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "为真实项目创建可重复的用户验收流程和功能索引。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
       "name": "design-taste-frontend-v1",
       "path": "skills/design-taste-frontend-v1",
       "license": "MIT",
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/taste-skill-v1",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "设计具有明确视觉方向的展示页。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "design-taste-frontend-v2-experimental",
@@ -53,7 +80,7 @@
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/taste-skill-v2-experimental",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "试验展示页面的字体与布局。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "diagnosing-bugs",
@@ -98,7 +125,7 @@
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/gpt-tasteskill",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "评估网页布局与视觉层次。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "grill-me",
@@ -107,7 +134,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grill-me",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "通过追问明确设计假设。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "grill-with-docs",
@@ -116,7 +143,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/grill-with-docs",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "把需求讨论整理成设计记录。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "grilling",
@@ -134,7 +161,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/handoff",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "整理下一次开发会话所需的交接信息。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "high-end-visual-design",
@@ -143,16 +170,16 @@
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/soft-skill",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "为品牌展示设计柔和的视觉层次。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "humanizer",
       "path": "skills/humanizer",
       "license": "MIT",
-      "source": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
-      "revision": "a32f24407364c74c812b43c15926d638bee1e072",
+      "source": "https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "revision": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
       "description_zh": "润色说明和演示稿，保留作者原意与事实。",
-      "notes": "保留上游正文中列出的写作资料和作者署名。"
+      "notes": "更新至 5.0.2，保留原文、作者署名与写作资料。"
     },
     {
       "name": "image-to-code",
@@ -188,7 +215,16 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/improve-codebase-architecture",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "检查模块职责并评估重构机会。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
+    },
+    {
+      "name": "in-your-own-words",
+      "path": "skills/in-your-own-words",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "用自己的话复述目标、约束和验收标准，标明待确认项。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
     },
     {
       "name": "industrial-brutalist-ui",
@@ -197,7 +233,7 @@
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/brutalist-skill",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "设计工业风网页界面。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "landing-page-design",
@@ -209,13 +245,49 @@
       "notes": "保留原文及随附资源。"
     },
     {
+      "name": "maintain-verification-skill",
+      "path": "skills/maintain-verification-skill",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/maintain-verification-skill",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "复查已有验收步骤，区分文档过期、脚本失效和产品回归。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
       "name": "minimalist-ui",
       "path": "skills/minimalist-ui",
       "license": "MIT",
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/minimalist-skill",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "设计极简文档与产品界面。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
+    },
+    {
+      "name": "no-prose",
+      "path": "skills/no-prose",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-prose",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "精简项目规则，核实哪些说明可由可执行检查代替。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
+      "name": "poteto-help",
+      "path": "skills/poteto-help",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-help",
+      "revision": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "description_zh": "根据具体需求推荐合适的 pstack 方法，说明适用边界。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
+      "name": "poteto-mode",
+      "path": "skills/poteto-mode",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode",
+      "revision": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "description_zh": "用户明确要求严谨执行时，复现问题、定位根因并用实际结果验收。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
     },
     {
       "name": "prototype",
@@ -225,6 +297,15 @@
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "制作小原型来检验设计假设。",
       "notes": "保留原文及随附资源。"
+    },
+    {
+      "name": "reframe",
+      "path": "skills/reframe",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "将模糊需求转成专业术语和可检验的问题。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
     },
     {
       "name": "research",
@@ -251,7 +332,25 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/setup-matt-pocock-skills",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "为项目选择术语文档和工单系统。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
+    },
+    {
+      "name": "setup-pstack",
+      "path": "skills/setup-pstack",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/setup-pstack",
+      "revision": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "description_zh": "预览、检查或导出项目级 pstack 模型和推理预算偏好。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
+    },
+    {
+      "name": "sharpen",
+      "path": "skills/sharpen",
+      "license": "MIT",
+      "source": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/sharpen",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "description_zh": "改写任务提示词，补全成功条件，保留原有范围。",
+      "notes": "中英双语便携适配版，附原始 MIT 许可。"
     },
     {
       "name": "stitch-design-taste",
@@ -260,7 +359,7 @@
       "source": "https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/stitch-skill",
       "revision": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
       "description_zh": "为 Stitch 整理视觉设计说明。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "tdd",
@@ -278,7 +377,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/teach",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "在工作区安排循序渐进的练习。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "to-questionnaire",
@@ -287,7 +386,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/to-questionnaire",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "将待决选择整理为问卷。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "triage",
@@ -296,7 +395,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/triage",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "整理已有项目问题和贡献者反馈。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "wait-what",
@@ -305,7 +404,7 @@
       "source": "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/wait-what",
       "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
       "description_zh": "用不同的解释方式重述难懂的回答。",
-      "notes": "保留原文及随附资源。"
+      "notes": "保留正文与随附资源，手动调用限制使用 Codex 配置。"
     },
     {
       "name": "writing-for-agents",

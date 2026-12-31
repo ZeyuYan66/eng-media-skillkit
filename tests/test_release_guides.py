@@ -8,6 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GuideTests(unittest.TestCase):
+    def test_codex_entry_points_keep_supported_fields_and_manual_triggers(self):
+        allowed = {"name", "description", "metadata", "license", "allowed-tools"}
+        for doc in (ROOT / "skills").glob("*/SKILL.md"):
+            with self.subTest(skill=doc.parent.name):
+                header = doc.read_text(encoding="utf-8-sig").split("---", 2)[1]
+                self.assertLessEqual(set(re.findall(r"^([\w-]+):", header, re.M)), allowed)
+                if re.search(r"^  disable-model-invocation: ['\"]?true", header, re.M):
+                    policy = (doc.parent / "agents/openai.yaml").read_text(encoding="utf-8")
+                    self.assertRegex(policy, r"(?m)^policy:\s*\n  allow_implicit_invocation: false\s*$")
+
     def test_data_and_reporting_guides_are_portable(self):
         for name in ("experimental-design", "statistical-analysis", "statistical-power",
                      "uncertainty-and-units", "pandas-pro", "sql-pro", "spec-miner",
@@ -23,18 +33,20 @@ class GuideTests(unittest.TestCase):
     def test_install_guides_point_to_the_current_public_bundle(self):
         release = (ROOT / "docs/MAINTAINING.md").read_text(encoding="utf-8")
         version = re.search(r"^## (v\d+\.\d+\.\d+) ", release, re.M).group(1)
-        base = "https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/"
+        base = f"https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/{version}/"
         archive = f"{base}eng-media-skillkit-{version}.zip"
         for name in ("README.md", "README.en.md", "docs/MAINTAINING.md", "docs/MAINTAINING.en.md"):
             with self.subTest(guide=name):
                 text = (ROOT / name).read_text(encoding="utf-8")
                 downloads = re.findall(r"\]\((https://[^)]+\.zip)\)", text)
                 self.assertEqual(downloads[0], archive)
+                self.assertIn(f"]({base}eng-media-skillkit-{version}.tar.xz)", text)
                 self.assertIn(f"]({base}SHA256SUMS.txt)", text)
+                self.assertNotRegex(text, r"/main/(?:eng-media-skillkit/)?downloads/[^)]+\.zip")
                 if name.startswith("README"):
                     self.assertIn("](docs/SKILLS.md)", text)
                     self.assertIn("install.py list --search", text)
-                    for snippet in ("--profile engineering", "--profile video", "--dry-run",
+                    for snippet in ("--profile engineering", "--profile video", "--profile pstack", "--dry-run",
                                     "sensor-log-check/scripts/check_log.py", "--media-dir docs/examples"):
                         self.assertIn(snippet, text)
 

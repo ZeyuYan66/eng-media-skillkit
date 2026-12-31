@@ -1,14 +1,14 @@
 # Codex Skills for Engineering Students and Light Video Editing
 
-[简体中文](README.md) · English · [82 installable skills](docs/SKILLS.md) · [GitHub repository](https://github.com/ZeyuYan66/eng-media-skillkit)
+[简体中文](README.md) · English · [93 installable skills](docs/SKILLS.md) · [GitHub repository](https://github.com/ZeyuYan66/eng-media-skillkit)
 
-Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot list into CapCut subtitles. Install all **82 skills** offline with one command or pick the ones you need. Modeling, slicing and video export require separate software.
+Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot list into CapCut subtitles. Install all **93 skills** offline with one command or pick the ones you need. Modeling, slicing and video export require separate software.
 
-**New to the kit?** Start with the 27 engineering and editing skills. The full collection also covers research writing, programming and design. [Latest release](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [Release notes](docs/MAINTAINING.en.md)
+**New to the kit?** Start with the 27 engineering and editing skills. The full collection also covers research writing, programming, design and project verification. [Latest release](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [Release notes](docs/MAINTAINING.en.md)
 
 ## Download and install
 
-1. Download **[eng-media-skillkit-v1.3.0.zip](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip)**, extract it, and open a terminal in the `eng-media-skillkit` folder containing `install.py`.
+1. Choose **[Compact tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz)** (about 1.4 MB) or **[Windows-friendly ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip)** (about 3 MB). Each contains all 93 skills. Extract one archive and open a terminal in the `eng-media-skillkit` folder next to `install.py`.
 2. With Python 3.10 or newer, choose one installation command below. You can also use `py` on Windows or `python3` on macOS and Linux.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
 
@@ -17,9 +17,12 @@ Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot 
 | Engineering and video essentials, 27 skills | `python install.py install --profile engineering --profile video` |
 | Engineering, 20 skills for CAD, electronics, sampling and plotting | `python install.py install --profile engineering` |
 | Light editing, 7 skills for subtitles, cuts and GIFs | `python install.py install --profile video` |
-| All 82 skills | `python install.py` |
+| pstack, 11 methods for requirements and verification | `python install.py install --profile pstack` |
+| All 93 skills | `python install.py` |
 
-Append `--dry-run` to preview changes and conflicts before installing, updating or uninstalling. The preview leaves the destination untouched. List the editing profile with `python install.py list --profile video` or substitute `engineering` to see the other list.
+Append `--dry-run` to preview changes and conflicts before installing, updating or uninstalling. The preview leaves the destination untouched. List the editing profile with `python install.py list --profile video` or substitute `engineering` or `pstack` for the other groups.
+
+If your archive tool supports XZ, extract the compact file with `tar -xf eng-media-skillkit-v1.4.0.tar.xz`. The standard ZIP works with a regular ZIP extractor. [Checksums](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [Past downloads](https://github.com/ZeyuYan66/eng-media-skillkit/tree/main/downloads)
 
 The default destination is `~/.agents/skills`. If you set `CODEX_HOME`, the installer uses its `skills` directory. Pass `--dest "~/.codex/skills"` if your Codex installation uses that location. To install into a single project, run the installer using its absolute path from the project root with `--dest .agents/skills`.
 
@@ -36,7 +39,7 @@ Choose a name in the [bilingual index](docs/SKILLS.md) to read its guide. Search
 | Update previously installed skills | `python install.py update` |
 | Remove just the lab editing skill | `python install.py uninstall --skill lab-demo-edit` |
 
-**To upgrade from v1.2.0**, run `python install.py update` from the new folder using the same `--dest` as before. This updates previously installed skills. To add the new sensor checker, follow with `python install.py install --skill sensor-log-check`. If the installer finds no managed skills, check the path with `status`.
+**Updating from v1.3.0 or earlier** — Extract the new package in a fresh folder. Run `python install.py update --dry-run`, then `python install.py update` with the original `--dest` if you used one. This updates managed copies only. Install the new methods with `python install.py install --profile pstack`. Use `status` to review pre-existing names before choosing a destination.
 
 The installer preserves local edits and unrelated skills with the same name. Repeat `--profile` to combine profiles. The option works with `list`, `status`, `update` and `uninstall` as well. Choose either `--profile` or `--skill` per command. Profile removal matches the current list of names, including any installed individually through this kit. Running `python install.py uninstall` removes all unmodified skills installed by the kit.
 
@@ -50,6 +53,7 @@ The installer preserves local edits and unrelated skills with the same name. Rep
 | Experiments and measurement | “Randomize a six-run test of three layer heights and two print speeds. Distinguish separate specimens from repeated readings of one specimen.” | `experimental-design`, `statistical-power`, `uncertainty-and-units`, `pandas-pro`, `statistical-analysis`. [Experiment and unit conversion examples](docs/DATA-EXAMPLES.md) |
 | Lab figures and presentations | “Use `$academic-plotting` to turn this CSV into a report figure with units, sample counts, and a script I can rerun.” | `academic-plotting`, `literature-review`, `scientific-critical-thinking`, `presenting-conference-talks`. |
 | Short demo videos | “Use `$lab-demo-edit` to pick the shots from setup through the final reading and create an SRT I can import into CapCut.” | `lab-demo-edit`, `ffmpeg`, `video-edit`, `capcut-edit`. Export with FFmpeg or a video editor. Draft editing requires a compatible editor version and the CapCut CLI. |
+| Project verification | “Use `$create-verification-skill` to test a 1.000 s cut, then reject 1.001 s without writing a subtitle file.” | `poteto-help`, `create-verification-skill`, `maintain-verification-skill`. [Practice guide](docs/PSTACK.md) |
 
 ### Check a log, a PCB document and a short video
 
@@ -77,11 +81,11 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 
 ## Catalog, licenses, and maintenance
 
-The download installs **82 skills**. The December 29, 2026 inventory covers 129 personal entries, seven system entries, 112 plugin skills listed in the session, 54 other cached plugin entries and 22 reference collections. The 17 newly inventoried entries, including Arduino, SOLIDWORKS and the official Jianying service, appear in the catalog only. System skills and plugins come through their hosts. External software has separate licensing requirements.
+The December 31, 2026 inventory includes 130 personal entries, seven system entries, 112 plugin skills listed in the session, 54 other cached entries and 23 reference collections. The 11 pstack methods came from a separate agent skills folder. The download contains **93 installable skills**. Host integrations and external applications are separate. The noncommercial `lead-cinematic-visualization` guide is listed for reference only.
 
 - Check the original installation and host-provided plugins. [Environment inventory](docs/CATALOG.en.md)
 - Find pinned upstream revisions and requirements for tools such as MATLAB and Simulink. [Source index](docs/SOURCES.en.md)
 - Check licenses, origins, and runtime requirements for the bundled skills. [Third-party skills](THIRD_PARTY.en.md)
-- Verify a download, update a skill, or rebuild the ZIP. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)
+- Verify a download, update a skill, or rebuild both archives. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt)
 
-The original scripts, workflows, and package documentation use the MIT license. Third-party skills retain their upstream language and include their own licenses. [Original license](LICENSE)
+The original scripts, workflows, and package documentation use the MIT license. Third-party skills include their own licenses. Selected workflows include bilingual adaptations. [Original license](LICENSE)

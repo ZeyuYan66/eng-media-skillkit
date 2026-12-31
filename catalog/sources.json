@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-29",
+  "snapshot_date": "2026-12-31",
   "personal": [
     {
       "id": "3d-printing",
@@ -631,7 +631,7 @@
       "status": "pinned",
       "source": {
         "repository": "blader/humanizer",
-        "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+        "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
         "path": ".",
         "kind": "entry",
         "evidence": "参考库安装收据"
@@ -720,6 +720,12 @@
         "kind": "entry",
         "evidence": "参考库安装收据"
       }
+    },
+    {
+      "id": "lead-cinematic-visualization",
+      "name": "lead-cinematic-visualization",
+      "status": "catalog_only",
+      "note": "AzenYes（LeaderAI）非商业学习与研究许可第 1 版限制再分发。仅列用途，未收录文件。"
     },
     {
       "id": "lemo-opuscar",
@@ -901,11 +907,12 @@
       "status": "pinned",
       "source": {
         "repository": "cursor/plugins",
-        "commit": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+        "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
         "path": "pstack",
         "kind": "entry",
         "evidence": "参考库安装收据"
-      }
+      },
+      "note": "附带的 11 个方法入口分别标注上游版本。"
     },
     {
       "id": "public-apis",

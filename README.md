@@ -1,14 +1,14 @@
 # 工科生与轻量剪辑 · Codex 一站式技能包
 
-简体中文 · [English](README.en.md) · [82 个可安装技能](docs/SKILLS.md) · [GitHub 独立仓库](https://github.com/ZeyuYan66/eng-media-skillkit)
+简体中文 · [English](README.en.md) · [93 个可安装技能](docs/SKILLS.md) · [GitHub 独立仓库](https://github.com/ZeyuYan66/eng-media-skillkit)
 
-从尺寸表生成 STEP 模型，把实验 CSV 画成报告图，或把镜头表转成剪映能导入的字幕。用一条命令离线安装全部 **82 个技能**，也可以按需选装。建模、切片和视频导出所需的软件需另装。
+从尺寸表生成 STEP 模型，把实验 CSV 画成报告图，或把镜头表转成剪映能导入的字幕。用一条命令离线安装全部 **93 个技能**，也可以按需选装。建模、切片和视频导出所需的软件需另装。
 
-**第一次使用**可以从工科和剪辑常用的 27 个技能开始。完整包还有科研写作、编程和设计工具。[最新发布](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [本次更新](docs/MAINTAINING.md)
+**第一次使用**可以从工科和剪辑常用的 27 个技能开始。完整包还有科研写作、编程、设计和项目验收工具。[最新发布](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [本次更新](docs/MAINTAINING.md)
 
 ## 下载与安装
 
-1. 下载 **[eng-media-skillkit-v1.3.0.zip](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip)**，解压后在含有 `install.py` 的 `eng-media-skillkit` 目录打开终端。
+1. 任选一个完整包下载。**[省流量版 tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz)** 约 1.4 MB，**[通用 ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip)** 约 3 MB，均包含 93 个技能。解压后在含有 `install.py` 的 `eng-media-skillkit` 目录打开终端。
 2. 使用 Python 3.10 或更新版本，选择下表中的一条安装命令。Windows 也可用 `py`，macOS 和 Linux 也可用 `python3`。
 3. 在 Codex 新会话中输入 `$engineering-media-studio` 或 `$lab-demo-edit`。如果技能菜单还没刷新，重启 Codex。
 
@@ -17,9 +17,12 @@
 | 工科与剪辑常用的 27 个 | `python install.py install --profile engineering --profile video` |
 | 工科 20 个，涵盖建模、电子、采样与绘图 | `python install.py install --profile engineering` |
 | 轻量剪辑 7 个，涵盖字幕、剪切与 GIF | `python install.py install --profile video` |
-| 全部 82 个 | `python install.py` |
+| 需求、验收与复盘 11 个方法 | `python install.py install --profile pstack` |
+| 全部 93 个 | `python install.py` |
 
-先在命令末尾加 `--dry-run` 可预览变更和冲突，不写入安装目录。安装、更新和卸载均可预览。用 `python install.py list --profile video` 查看剪辑清单，换成 `engineering` 查看工科清单。
+在命令末尾加 `--dry-run` 可预览安装、更新或卸载，核对变更和冲突，不写入安装目录。用 `python install.py list --profile video` 查看剪辑清单，换成 `engineering` 或 `pstack` 查看其他组。
+
+有支持 XZ 的解压工具时，可运行 `tar -xf eng-media-skillkit-v1.4.0.tar.xz`。在 Windows 也可以直接下载 ZIP，右键选择“全部解压缩”。[校验清单](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [历史下载](https://github.com/ZeyuYan66/eng-media-skillkit/tree/main/downloads)
 
 默认安装到用户目录下的 `.agents/skills`。如果设置了 `CODEX_HOME`，则使用该变量指向的目录下的 `skills`。已有安装位于 `~/.codex/skills` 时，可以通过 `--dest "~/.codex/skills"` 指定原目录。团队可以在项目根目录设置 `--dest .agents/skills` 并使用安装脚本的绝对路径。
 
@@ -36,7 +39,7 @@
 | 用新包更新已有技能 | `python install.py update` |
 | 只卸载实验剪辑 | `python install.py uninstall --skill lab-demo-edit` |
 
-**从 v1.2.0 升级**时，在新解压目录中运行 `python install.py update`，沿用原来的 `--dest`。更新只处理已装的技能。要补装新的传感器检查，可再运行 `python install.py install --skill sensor-log-check`。找不到已安装技能时，先用 `status` 核对路径。
+**从 v1.3.0 或更早版本升级**时，把新包解压到新目录。先运行 `python install.py update --dry-run`，核对后运行 `python install.py update`。如果原来用过 `--dest`，两条命令都要指定原路径。更新只处理本包管理的技能。要补装新方法，再用 `python install.py install --profile pstack`。已有同名技能时先用 `status` 核对来源。
 
 安装器保留其他来源的同名技能和本地改动。`--profile` 可以重复使用，也可用于 `list`、`status`、`update` 和 `uninstall`。一次选择 `--profile` 或 `--skill` 其中一种。卸载按当前清单中的名称匹配，包含以前单独安装的同名包内技能。直接运行 `python install.py uninstall` 会移除本包安装且未改动的全部技能。
 
@@ -50,6 +53,7 @@
 | 实验设计和测量 | 「比较 3 档层高和 2 档打印速度，随机安排 6 组试验。分清独立样件与同一样件的重复读数。」 | `experimental-design`、`statistical-power`、`uncertainty-and-units`、`pandas-pro`、`statistical-analysis`。[试验和单位换算示例](docs/DATA-EXAMPLES.md) |
 | 实验图表与答辩报告 | 「用 `$academic-plotting` 把实测 CSV 画成论文图，给出单位、样本数和复现脚本。」 | `academic-plotting`、`literature-review`、`scientific-critical-thinking`、`presenting-conference-talks`。 |
 | 演示短视频 | 「用 `$lab-demo-edit` 选出从操作到稳定读数的镜头，生成剪映可导入的 SRT。」 | `lab-demo-edit`、`ffmpeg`、`video-edit`、`capcut-edit`。本地导出需 FFmpeg 或视频编辑器，编辑剪映草稿需兼容版本和另装的 CLI。 |
+| 项目验收 | 「用 `$create-verification-skill` 验证一秒的素材能剪到 1.000 秒，剪到 1.001 秒时要报错且不生成字幕。」 | `poteto-help`、`create-verification-skill`、`maintain-verification-skill`。[实操示例](docs/PSTACK.md) |
 
 ### 从传感器日志到演示字幕
 
@@ -77,11 +81,11 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 
 ## 清单、授权与维护
 
-截至 2026-12-29，盘点目录记录了 129 个个人入口、7 个系统入口、112 个会话中列出的插件技能、54 个其他插件缓存条目和 22 个参考集合。**下载包提供 82 个可安装技能。** 新盘点的 Arduino、SOLIDWORKS、剪映官方服务等 17 个本地入口仅列用途。系统或插件功能由相应宿主提供，外部软件依各自许可证安装。
+截至 2026-12-31，环境盘点包括 130 个个人入口、7 个系统入口、112 个会话中列出的插件技能、54 个其他插件缓存条目和 23 个参考集合。另一个技能目录中的 11 个 pstack 方法已适配打包。**下载包提供 93 个可安装技能。** 系统、插件和专业软件由相应宿主提供。`lead-cinematic-visualization` 受非商业学习与研究许可限制，只列用途。
 
 - 查看盘点时的本机技能和插件状态，部分条目由宿主提供。[环境盘点目录](docs/CATALOG.md)
 - 查找本机条目对应的上游固定版本或宿主。[来源索引](docs/SOURCES.md)
 - 查看随包技能的许可证、固定版本与工具依赖。[第三方技能](THIRD_PARTY.md) · [补充来源](docs/ADDITIONAL-SOURCES.md)
-- 校验下载、更新技能、重建 ZIP 并运行测试。[维护与版本](docs/MAINTAINING.md) · [SHA-256](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)
+- 校验下载、更新技能、重建安装包 并运行测试。[维护与版本](docs/MAINTAINING.md) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt)
 
-原创脚本、工作流和包文档采用 MIT 许可。各上游技能的许可证附在相应技能目录中。第三方技能正文保留上游语言。[原创许可](LICENSE)
+原创脚本、工作流和包文档采用 MIT 许可。各上游技能的许可证附在相应技能目录中。部分工作流提供了双语适配版。[原创许可](LICENSE)

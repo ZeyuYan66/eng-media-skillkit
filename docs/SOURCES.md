@@ -2,7 +2,7 @@
 
 简体中文 · [English](SOURCES.en.md)
 
-来源盘点于 2026-12-29。链接指向已记录的上游固定提交。复现工作流时，按相应来源的许可证和安装说明获取依赖。安装包里的技能和适配说明见[第三方技能](../THIRD_PARTY.md)。
+来源盘点于 2026-12-31。链接指向已记录的上游固定提交。复现工作流时，按相应来源的许可证和安装说明获取依赖。安装包里的技能和适配说明见[第三方技能](../THIRD_PARTY.md)。
 
 ## 个人目录
 
@@ -65,7 +65,7 @@
 | `grilling` | 固定版本 | [mattpocock/skills · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grilling) |
 | `hallmark` | 固定版本 | [Nutlope/hallmark · 04977e15](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark) |
 | `handoff` | 固定版本 | [mattpocock/skills · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/handoff) |
-| `humanizer` | 固定版本 | [blader/humanizer · a32f2440](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072) |
+| `humanizer` | 固定版本 | [blader/humanizer · 772ddef0](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) |
 | `hyperframes` | 目录记录 | 用途见技能目录；此处只保留入口名称。 |
 | `i-have-adhd` | 固定版本 | [ayghri/i-have-adhd · 658a9d0f](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd) |
 | `image-to-editable-ppt` | 固定版本 | [ningzimu/image-to-editable-ppt-skill · b7be494e](https://github.com/ningzimu/image-to-editable-ppt-skill/tree/b7be494e31a0ed56ef98716891db5474606b8cdf) |
@@ -74,6 +74,7 @@
 | `jianying-create` | 目录记录 | 用途见技能目录；此处只保留入口名称。 |
 | `karpathy-guidelines` | 固定版本 | [multica-ai/andrej-karpathy-skills · 2c606141](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines) |
 | `last30days` | 固定版本 | [mvanhorn/last30days-skill · a854f3bc](https://github.com/mvanhorn/last30days-skill/tree/a854f3bcb2c4344d7498426d653378510f8b253a/skills/last30days) |
+| `lead-cinematic-visualization` | 目录记录 | AzenYes（LeaderAI）非商业学习与研究许可第 1 版限制再分发。仅列用途，未收录文件。 |
 | `lemo-opuscar` | 固定版本 | [lemomo-ai/lemo-opuscar · 00a7f9ec](https://github.com/lemomo-ai/lemo-opuscar/tree/00a7f9ec99c8686265a8ca4ed9a3fdaaf27ea6f4/plugin/skills/lemo-opuscar) |
 | `literature-review` | 固定版本 | [K-Dense-AI/scientific-agent-skills · a25cf9ec](https://github.com/K-Dense-AI/scientific-agent-skills/tree/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/literature-review) |
 | `matlab-analyze-spectrum` | 固定版本 | [matlab/matlab-agentic-toolkit · 032b4b60](https://github.com/matlab/matlab-agentic-toolkit/tree/032b4b605999b1f4adecaac1efa1c9faad41adf6/skills-catalog/signal-processing/matlab-analyze-spectrum) |
@@ -91,7 +92,7 @@
 | `planning-with-files` | 固定版本 | [OthmanAdi/planning-with-files · 3cc19dff](https://github.com/OthmanAdi/planning-with-files/tree/3cc19dff50082b3e3bb79b92a48393ce1fcb91ce/skills/planning-with-files) |
 | `ponytail` | 固定版本 | [DietrichGebert/ponytail · 96608e07](https://github.com/DietrichGebert/ponytail/tree/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail) |
 | `prc-legal-review` | 目录记录 | 用途见技能目录；此处只保留入口名称。 |
-| `pstack` | 固定版本 | [cursor/plugins · 0a7e681e](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack) |
+| `pstack` | 固定版本 | [cursor/plugins · af458a9b](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack) · 附带的 11 个方法入口分别标注上游版本。 |
 | `public-apis` | 目录记录 | 用途见技能目录；此处只保留入口名称。 |
 | `python-pro` | 固定版本 | [Jeffallan/claude-skills · 3ec73623](https://github.com/Jeffallan/claude-skills/tree/3ec73623cbee63121b9d5717ada358ca2d50889c/plugin/skills/python-pro) |
 | `quotation-generator` | 本机入口 | 本地报价单技能缺少可核实的上游版本记录。 |

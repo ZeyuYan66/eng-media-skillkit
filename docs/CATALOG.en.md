@@ -2,15 +2,15 @@
 
 [简体中文](CATALOG.md) · English
 
-Snapshot from 2026-12-29. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
+Snapshot from 2026-12-31. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
 
 | Source | Count | Scope |
 | --- | --- | --- |
-| Personal skill directory | 129 entries | 105 individually enabled and 24 routed through 7 workbenches. 103 appeared in the session. |
+| Personal skill directory | 130 entries | 106 individually enabled and 24 routed through 7 workbenches. 104 appeared in the session. |
 | System | 7 entries | 4 appeared in the session. |
 | Plugin skills in session | 112 | Provided by 24 plugins. |
 | Other plugin cache entries | 54 | May include another version of a skill listed elsewhere. |
-| Local reference library | 22 collections | 3,220 SKILL.md files including snapshots and copies. |
+| Local reference library | 23 collections | 3,258 SKILL.md files including snapshots and copies. |
 
 Personal entries count once at the top level. Plugin entries are counted by provider, plugin, version, and skill directory. Reference counts exclude Git objects and directory links. Some entries overlap across rows.
 
@@ -64,6 +64,7 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 | `hyperframes` | Render HTML animation, product walkthroughs and dashboards as MP4 video. | Listed in session |
 | `impeccable` | Improve frontend layout, interactions, accessibility, and visual details. | Listed in session |
 | `jianying-create` | Use the official Jianying service to locate projects, trim speech, edit and export video. | Listed in session |
+| `lead-cinematic-visualization` | Diagnose lighting, materials and camera work in noncommercial 3D study projects. Catalog only. | Listed in session |
 | `lemo-opuscar` | Use code to plan a short film's style, shots, and timeline. | Listed in session |
 | `mod-any-game` | Plan, build, and verify mods for a PC game the user owns. | Listed in session |
 | `mono-color` | Design one-color or two-color posters, covers, and illustrations. | Listed in session |
@@ -661,7 +662,8 @@ Provider `openai-bundled`.
 | `mattpocock-skills` | 39 | Software engineering, testing, and review. |
 | `pixelfx` | 1 | Pixel animation and effects. |
 | `pstack-codex-20261214` | 8 | Reference workflows for restating goals, verifying results and writing project instructions. |
-| `skill-management` | 1687 | Historical snapshots and backups, including duplicates. |
+| `pstack-codex-20261230` | 3 | Source methods for task execution, method selection and project preferences. |
+| `skill-management` | 1722 | Historical snapshots and backups, including duplicates. |
 | `taste-skill` | 16 | Visual design for websites. |
 | `taste-skill-classics` | 7 | Additional visual design workflows. |
 | `thinkrail-workbench` | 14 | Requirements, specifications, and engineering collaboration. |

@@ -31,7 +31,8 @@ def video_seconds(path):
         probe = subprocess.run(
             ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
              "-format_whitelist", "mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi,flv,mpeg,mpegts",
-             "-select_streams", "V:0", "-show_entries", "stream=duration",
+             "-select_streams", "V:0", "-show_entries",
+             "stream=duration,start_time:stream_tags=DURATION:format=format_name",
              "-of", "json", str(path)],
             stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=30,
         )
@@ -40,11 +41,27 @@ def video_seconds(path):
     except (OSError, subprocess.SubprocessError) as exc:
         raise ValueError(f"ffprobe could not read video: {path.name}") from exc
     try:
-        length = Decimal(json.loads(probe.stdout)["streams"][0]["duration"])
+        info = json.loads(probe.stdout)
+        track = info["streams"][0]
+        if track.get("duration") not in (None, "N/A"):
+            length = Decimal(track["duration"])
+        elif "matroska" in info["format"]["format_name"].split(","):
+            # FFmpeg writes a Matroska track end timestamp, including its start offset.
+            stamp = track["tags"]["DURATION"]
+            parts = re.fullmatch(r"([0-9]+):([0-5][0-9]):([0-5][0-9](?:\.[0-9]{1,9})?)", stamp)
+            if not parts:
+                raise ValueError
+            hours, minutes, seconds = parts.groups()
+            start = Decimal(track["start_time"])
+            if not start.is_finite() or start < 0:
+                raise ValueError
+            length = int(hours) * 3600 + int(minutes) * 60 + Decimal(seconds) - start
+        else:
+            raise ValueError
         if not length.is_finite() or length <= 0:
             raise ValueError
         return length
-    except (InvalidOperation, ValueError, TypeError, IndexError, KeyError) as exc:
+    except (InvalidOperation, ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
         raise ValueError(f"no usable video track duration: {path.name}") from exc
 
 

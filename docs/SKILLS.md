@@ -1,16 +1,17 @@
-# 82 个可安装技能 · 82 installable skills
+# 93 个可安装技能 · 93 installable skills
 
 [中文安装说明](../README.md) · [English setup](../README.en.md)
 
-按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。选装列的 engineering 表示工科，video 表示剪辑。标为「—」的技能可单独安装或随全包安装。部分任务还需安装对应软件，参见[工具依赖](../THIRD_PARTY.md)。
+按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。选装列的 engineering 表示工科，video 表示剪辑，pstack 表示需求与验收。标为「—」的技能可单独安装或随全包安装。部分任务还需安装对应软件，参见[工具依赖](../THIRD_PARTY.md)。
 
-Use Ctrl+F or ⌘F to find a task. Select a name to read its guide. Entries marked “—” are available individually or with the full kit. Some workflows need [additional software](../THIRD_PARTY.en.md).
+Use Ctrl+F or ⌘F to find a task. The pstack profile covers requirements and verification. Entries marked “—” are available individually or with the full kit. Some workflows need [additional software](../THIRD_PARTY.en.md).
 
 ```sh
 python install.py list --search 字幕
 python install.py list --search CAD
 python install.py list --profile engineering
 python install.py list --profile video
+python install.py list --profile pstack
 python install.py install --profile engineering --profile video --dry-run
 python install.py install --skill academic-plotting --skill lab-demo-edit
 ```
@@ -121,6 +122,22 @@ python install.py install --skill academic-plotting --skill lab-demo-edit
 | [triage](../skills/triage/SKILL.md) | 整理已有项目问题和贡献者反馈。 | Organize project issues and contributor feedback. | — |
 | [wait-what](../skills/wait-what/SKILL.md) | 用不同的解释方式重述难懂的回答。 | Explain a difficult answer in a different way. | — |
 | [writing-for-agents](../skills/writing-for-agents/SKILL.md) | 编写面向开发代理的项目说明。 | Write project instructions for coding agents. | — |
+
+## 需求、验收与复盘 · pstack workflows
+
+| Skill | 用途 | Purpose | 选装 · Profile |
+| --- | --- | --- | --- |
+| [in-your-own-words](../skills/in-your-own-words/SKILL.md) | 用自己的话复述目标、约束和验收标准，标明待确认项。 | Restate the goal, constraints and acceptance criteria in your own words. | pstack |
+| [reframe](../skills/reframe/SKILL.md) | 将模糊需求转成专业术语和可检验的问题。 | Turn an informal request into precise terminology and a testable question. | pstack |
+| [sharpen](../skills/sharpen/SKILL.md) | 改写任务提示词，补全成功条件，保留原有范围。 | Refine a prompt with concrete success criteria while preserving scope. | pstack |
+| [bro](../skills/bro/SKILL.md) | 把上一条回复改成通俗短句，保留数字和风险。 | Explain the previous answer in plain language without losing caveats. | pstack |
+| [correct](../skills/correct/SKILL.md) | 复盘反复出现的错误，用反例和回归检查预防复发。 | Find recurring mistakes and turn verified causes into regression checks. | pstack |
+| [no-prose](../skills/no-prose/SKILL.md) | 精简项目规则，核实哪些说明可由可执行检查代替。 | Audit project instructions and test whether executable checks can replace repetition. | pstack |
+| [create-verification-skill](../skills/create-verification-skill/SKILL.md) | 为真实项目创建可重复的用户验收流程和功能索引。 | Create a reusable acceptance workflow and feature map for a real project. | pstack |
+| [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 复查已有验收步骤，区分文档过期、脚本失效和产品回归。 | Re-run an existing verification guide and distinguish stale steps from product regressions. | pstack |
+| [poteto-mode](../skills/poteto-mode/SKILL.md) | 用户明确要求严谨执行时，复现问题、定位根因并用实际结果验收。 | On explicit request, reproduce an issue, trace the cause and verify the delivered result. | pstack |
+| [poteto-help](../skills/poteto-help/SKILL.md) | 根据具体需求推荐合适的 pstack 方法，说明适用边界。 | Choose a pstack workflow and explain when to use it. | pstack |
+| [setup-pstack](../skills/setup-pstack/SKILL.md) | 预览、检查或导出项目级 pstack 模型和推理预算偏好。 | Preview, validate or export project-local pstack role and reasoning preferences. | pstack |
 
 ## 网页与视觉设计 · Web and visual design
 

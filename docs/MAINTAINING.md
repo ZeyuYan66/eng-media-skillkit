@@ -2,9 +2,21 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.4.0 · 2026-12-31
+
+[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [93 skills](SKILLS.md) · [pstack](PSTACK.md)
+
+- 新增 11 个 pstack 方法，支持需求复述、项目验收和复盘。可单独安装，也可整组安装。Humanizer 升级到 5.0.2。为 22 个原有技能调整 Codex 元数据，保留手动调用限制。
+- 传感器日志新增过快采样提醒。标称 100 Hz、间隔 5 ms 的记录会被标为 `short_interval`。自定义时间列的单位与后缀冲突时停止，避免把毫秒当成秒。
+- 对于 FFmpeg 生成的 MKV 和 WebM，剪辑表可以使用视频轨道的时间标签。视频起始偏移和较长的音轨都不会增加可剪时长。
+- 安装器要求写全参数。发布脚本会拦截未跟踪文件、隐藏配置和链接。ZIP 和 tar.xz 包含相同的 93 个技能、示例、测试与许可，任选一个即可。
+- `lead-cinematic-visualization` 的许可限制再分发，仅在目录中记录用途。偏好文件、账户资料和本机工具环境未随包发布。
+
+原来直接指向 `main` 下 ZIP 的链接请换成[历史下载页](https://github.com/ZeyuYan66/eng-media-skillkit/tree/main/downloads)中的地址。只需当前源码时，可用 `git clone --depth 1 https://github.com/ZeyuYan66/eng-media-skillkit.git`。
+
 ## v1.3.0 · 2026-12-29
 
-[下载 v1.3.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.3.0.zip) · [82 个可安装技能](SKILLS.md) · [安装与升级](../README.md)
+[下载 v1.3.0 ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.3.0/eng-media-skillkit-v1.3.0.zip) · [82 个可安装技能](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.3.0/docs/SKILLS.md) · [安装与升级](../README.md)
 
 - 可选择工科 20 个或剪辑 7 个技能，两组可以合并。用 `--dry-run` 预览安装、更新或卸载。卸载时不再创建原本不存在的目录，离线索引不完整时提示重新解压。
 - 新增 [sensor-log-check](../skills/sensor-log-check/SKILL.md)，按原顺序核对相邻采样时刻和指定数据列。支持秒、毫秒、微秒以及已知采样率。
@@ -14,8 +26,8 @@
 
 ## v1.2.0 · 2026-12-14
 
-- 现在通过独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 发布。旧仓库中的文件和历史下载继续保留。[v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)
-- [双语清单](SKILLS.md)按用途列出 81 个可安装技能。运行 `python install.py list --search 字幕` 可以离线搜索名称、类别和中英文说明。
+- 现在通过独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 发布。旧仓库原件可从固定提交查看。[v1.2.0 ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.2.0/eng-media-skillkit-v1.2.0.zip)
+- [双语清单](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.2.0/docs/SKILLS.md)按用途列出 81 个可安装技能。运行 `python install.py list --search 字幕` 可以离线搜索名称、类别和中英文说明。
 - 新增 10 个技能，覆盖实验设计、功效分析、统计检查、不确定度与单位、pandas、SQL、需求提取、软件工程、网页性能和 Markdown 排版。[工程示例](DATA-EXAMPLES.md)列出可复现的命令与选装依赖。
 - 安装器在重定向输出时保留中文路径。拼错技能名不会创建安装目录。更新目标为空时会提示检查路径。源目录中的缓存与本地依赖不再触发多余更新，已安装目录中的用户文件仍受保护。
 - 用中英文镜头表各生成一份 7.5 秒时间线，字幕写到项目目录，安装状态仍为 `current`。旧版示例生成的 `demo.srt` 若在已安装技能目录内，请先把它保存到项目目录，再检查状态。
@@ -27,14 +39,14 @@
 - OrcaSlicer 预设导出会检查类型与继承循环，所有材料解析完成后再写入。测试使用模拟 JSON 文件，只检查文件处理。
 - 实验报告工具能读取带 UTF-8 BOM 的 JSON、CSV 和 Markdown，修正中文题名、重复网址及百分数校验。
 - 剪映脚本按片长限制标题时长，支持路径和文案中的引号。用 1.5 秒测试草稿检查了文字范围、动画时长和原稿保护。
-- GIF 预览和常规版能从同一组帧分别导出。合并重复帧后保留原有停顿，校验器按每帧延迟计算总时长。[表盘 GIF](examples/load-cell.gif) · [v1.1.3 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.3.zip)
+- GIF 预览和常规版能从同一组帧分别导出。合并重复帧后保留原有停顿，校验器按每帧延迟计算总时长。[表盘 GIF](examples/load-cell.gif) · [v1.1.3 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.1.3.zip)
 
 ## v1.1.2 · 2026-12-12
 
 - 实验绘图示例会创建所需目录，接受 `Path` 路径，并同时导出 PDF 和 300 DPI PNG。[标定示例](examples/calibration.png)
 - draw.io 校验器能定位多页流程图中的断线和缺失图根节点。`--json --score` 现在输出一份可解析的 JSON。
 - EasyEDA 图元校验能区分丝印中的 `||` 与记录分界，识别规范行尾和类型冲突。用 3.3 V 分压电路的三段走线做了格式测试。连通性和间距请在 EDA 软件中核验。
-- 修复 Windows 重定向剪辑清单时中文文件名引起的报错。修正 FFmpeg 竖屏导出奇数宽度、不同帧率与音轨混剪后片长缩短的问题。[示例短片](examples/calibration.mp4) · [v1.1.2 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.2.zip)
+- 修复 Windows 重定向剪辑清单时中文文件名引起的报错。修正 FFmpeg 竖屏导出奇数宽度、不同帧率与音轨混剪后片长缩短的问题。[示例短片](examples/calibration.mp4) · [v1.1.2 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.1.2.zip)
 
 ## v1.1.1 · 2026-12-03
 
@@ -42,28 +54,28 @@
 - 字幕工具现在会报告镜头表中未闭合的引号。中文示例命令可以直接读取随包素材。
 - 在 macOS 和 Linux 上，即使解压工具没保留执行权限，安装后也能调用剪映技能的淡入、淡出等 Shell 脚本。
 - 运行 `scientific-writing` 的命令行工具后，安装状态仍为 `current`。如果旧版曾因此显示 `modified`，先把该技能的 `scripts/__pycache__` 移到技能目录外保存，再运行 `status` 检查是否还有自己的改动。
-- 解压后的双语指南提供可用的下载和校验链接。持续集成直接测试发布 ZIP。[v1.1.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip)
+- 解压后的双语指南提供可用的下载和校验链接。持续集成直接测试发布 ZIP。[v1.1.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.1.1.zip)
 
 ## v1.1.0 · 2026-12-01
 
-更新技能盘点和固定上游版本。新增 `drawio-skill`，附双语用法、可编辑实验流程图和离线结构校验，安装包现含 71 个技能。来源索引同步了 5 个个人入口和 6 个领域模块的新版本，插件目录新增 Figma Weave 工作流。[v1.1.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.0.zip)
+更新技能盘点和固定上游版本。新增 `drawio-skill`，附双语用法、可编辑实验流程图和离线结构校验，安装包现含 71 个技能。来源索引同步了 5 个个人入口和 6 个领域模块的新版本，插件目录新增 Figma Weave 工作流。[v1.1.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.1.0.zip)
 
 Windows 暂时拒绝重命名时，安装器会短暂重试。若目标已存在或错误持续出现，安装器仍报告错误并保护原有内容。
 
 ## v1.0.1 · 2026-11-24
 
-补齐英文安装指南、完整目录、来源、授权与维护说明。两个原创工作流增加英文指引和字幕示例，中英文共用一个安装包。[v1.0.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.1.zip)
+补齐英文安装指南、完整目录、来源、授权与维护说明。两个原创工作流增加英文指引和字幕示例，中英文共用一个安装包。[v1.0.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.0.1.zip)
 
 ## v1.0.0 · 2026-11-24
 
-首次发布。整理 98 个个人技能入口及其插件和参考库目录，提供离线安装、检查、更新与卸载。新增中文工程演示入口和可复用的镜头时间线与 SRT 生成脚本。[v1.0.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.0.zip)
+首次发布。整理 98 个个人技能入口及其插件和参考库目录，提供离线安装、检查、更新与卸载。新增中文工程演示入口和可复用的镜头时间线与 SRT 生成脚本。[v1.0.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/f271109ece48a747e4970024a54eeabac63f2ef5/downloads/eng-media-skillkit-v1.0.0.zip)
 
 ## 更新一个技能
 
 1. 找到当前固定提交以及相应许可证。比较新版的技能入口、脚本和资源，检查文件来源、运行依赖和作者声明。保留相对路径、许可证、NOTICE 和更新说明。
 2. 更新 `catalog/bundled.json` 或 `catalog/additional.json` 及 `catalog/english.json` 中的英文说明。更新本机盘点时也修改 `catalog/inventory.json` 和 `catalog/sources.json`，然后重新生成中英文目录。
 3. 跑安装测试和发布校验。涉及专业软件时，根据本次改动运行对应示例或项目测试。安装通过只能验证分发与装卸。
-4. 更新 `tools/skill_index.py` 中的任务分组、中英文 README、版本记录和工作流中的版本号。核对公开文件、ZIP 及 SHA-256。跨平台验证通过后，在独立仓库为同一提交发布带版本标签的 GitHub Release，附上 ZIP 和校验清单，保留历史下载地址。
+4. 同步任务分组、中英文 README、历史下载页和工作流中的版本号及技能数。在 Git 仓库构建前，审查并暂存本次要发布的文件。仓库保留校验清单，压缩包只放在 GitHub Releases。各平台通过后，在同一提交上发布标签，附两个完整包和 `SHA256SUMS.txt`。标签检查会重新下载并校验附件。
 
 ```sh
 python tools/render_catalog.py
@@ -71,11 +83,11 @@ python tools/render_sources.py
 python tools/render_english.py
 python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.3.0 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.3.0.zip --skills 82
+python tools/build_release.py 1.4.0 --output downloads --xz
+python tools/verify_release.py downloads/eng-media-skillkit-v1.4.0.zip --also downloads/eng-media-skillkit-v1.4.0.tar.xz --skills 93
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.3.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.3.0.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)中该版本所在行对照。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.4.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.4.0.zip`，将输出与[官方校验值](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt)中该版本所在行对照。 校验省流量版时，将命令中的文件名改为对应的 `.tar.xz` 文件。
 
 ## 处理安装冲突
 

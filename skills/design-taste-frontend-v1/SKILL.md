@@ -1,7 +1,8 @@
 ---
 name: design-taste-frontend-v1
 description: "The original taste-skill v1, kept for projects that depend on its exact behaviour. Opt-in: it runs only when called by name."
-disable-model-invocation: true
+metadata:
+  disable-model-invocation: "true"
 ---
 
 # High-Agency Frontend Skill

@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Prevent recurring mistakes"
+  short_description: "Prevent recurring mistakes with pstack"
+  default_prompt: "Use $correct for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

@@ -159,13 +159,29 @@ def render_credits(rows):
     return "\n".join(lines)
 
 
+def render_supplement(rows):
+    lines = [
+        "# 课程设计与开发补充包来源", "",
+        "简体中文 · [English](../THIRD_PARTY.en.md#supplemental-skills)", "",
+        "每个技能目录都附有许可。链接固定到对应版本。pstack 的 11 个入口由两次下载的 MIT 版方法适配而来，"
+        "可通过 `--profile pstack` 选装。手动调用限制保存在各技能的 `agents/openai.yaml` 中。", "",
+        "| 技能 | 用途 | 许可和来源 | 打包说明 |", "| --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        lines.append(f"| `{row['name']}` | {row['description_zh']} | "
+                     f"[{row['license']} · {row['revision'][:8]}]({row['source']}) | {row['notes']} |")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check that the committed page is current")
     args = parser.parse_args()
     data = json.loads(INVENTORY.read_text(encoding="utf-8"))
     rows = json.loads((ROOT / "catalog/bundled.json").read_text(encoding="utf-8"))["skills"]
-    for path, page in ((DOC, render(data)), (ROOT / "THIRD_PARTY.md", render_credits(rows))):
+    additional = json.loads((ROOT / "catalog/additional.json").read_text(encoding="utf-8"))["skills"]
+    for path, page in ((DOC, render(data)), (ROOT / "THIRD_PARTY.md", render_credits(rows)),
+                       (ROOT / "docs/ADDITIONAL-SOURCES.md", render_supplement(additional))):
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != page:
                 parser.exit(1, f"{path.name} is stale. Run tools/render_catalog.py.\n")

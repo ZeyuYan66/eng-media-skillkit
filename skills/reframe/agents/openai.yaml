@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Reframe a technical problem"
+  short_description: "Reframe a technical problem with pstack"
+  default_prompt: "Use $reframe for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

@@ -1,7 +1,8 @@
 ---
 name: gpt-taste
 description: "Classic skill for GPT and Codex, opt-in: it runs only when called by name. Layout variance, a strict AIDA page structure and GSAP scroll motion."
-disable-model-invocation: true
+metadata:
+  disable-model-invocation: "true"
 ---
 
 # CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING

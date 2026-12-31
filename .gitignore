@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 demo.srt
+/downloads/*.zip
+/downloads/*.tar.xz
+/build-check/

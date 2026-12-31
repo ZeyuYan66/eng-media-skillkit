@@ -29,3 +29,5 @@ python scripts/timeline.py "/project/shots.csv" --media-dir "/project/clips" --s
 ```
 
 使用 `--media-dir` 时，`source` 填素材目录内的相对路径。脚本用本机 FFprobe 读取第一条视频轨道的时长。若素材缺失、无法确认视频时长或出点越界，先修正报错行再导出。较长的音轨不能延长画面。这一步只核对时间范围，逐帧剪切还需在编辑器中检查。
+
+对于 FFmpeg 写出的 MKV 或 WebM，如果视频流缺少直接时长，脚本会从该轨道的 `DURATION` 标签减去画面起始偏移。剪辑点相对画面起点计时。缺少可信的轨道时间信息时先核对素材，不用整段音频时长代替。

@@ -25,6 +25,10 @@ STATUS = {
     "catalog_only": "Catalog entry",
 }
 SOURCE_NOTES = {
+    "AzenYes（LeaderAI）非商业学习与研究许可第 1 版限制再分发。仅列用途，未收录文件。":
+        "The AzenYes (LeaderAI) noncommercial study and research license v1 restricts redistribution. Catalog entry only.",
+    "附带的 11 个方法入口分别标注上游版本。":
+        "The 11 packaged methods each point to their own upstream revision.",
     "CLI 与剪映桌面端需按上游说明安装。": "Follow the upstream instructions to install the CLI and desktop editor.",
     "个人安装管理与合并关系由本地目录维护。": "The local inventory tracks installations and consolidated entry points.",
     "安装记录标为宿主捆绑版本；未记录独立上游的固定提交。": "The installation record identifies it as host-bundled and supplies no independent upstream revision.",
@@ -192,8 +196,9 @@ def render_credits(main, supplemental, tr):
     table(lines, ["Skill", "Purpose", "Requirements", "Source and license"],
           ((f"[{row['name']}]({row['path']}/SKILL.md)", *tr["bundled"][row["name"]], credit(row)) for row in main))
     lines.extend(["## Supplemental skills", "",
-                  "This group covers software engineering, CAD, visual design, and writing. "
-                  "Each skill directory includes its license. Some upstream workflows require explicit invocation.", ""])
+                  "This group covers software engineering, CAD, visual design, writing and 11 portable pstack methods. "
+                  "Each directory includes its license. Explicit invocation settings live in `agents/openai.yaml`. "
+                  "The pstack methods are bilingual adaptations of the linked MIT sources.", ""])
     table(lines, ["Skill", "Purpose", "Source and license"],
           ((f"[{row['name']}]({row['path']}/SKILL.md)", tr["additional"][row["name"]], credit(row)) for row in supplemental))
     return "\n".join(lines)

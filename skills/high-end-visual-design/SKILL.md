@@ -1,7 +1,8 @@
 ---
 name: high-end-visual-design
 description: "Classic style skill, opt-in: it runs only when called by name. A calm, polished look with soft contrast, generous whitespace and spring motion."
-disable-model-invocation: true
+metadata:
+  disable-model-invocation: "true"
 ---
 
 # Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-29",
+  "snapshot_date": "2026-12-31",
   "personal": [
     {
       "id": "3d-printing",
@@ -542,6 +542,14 @@
       "individually_enabled": false,
       "listed_in_session": false,
       "via": "research-workbench"
+    },
+    {
+      "id": "lead-cinematic-visualization",
+      "name": "lead-cinematic-visualization",
+      "category": "视频、图像与设计",
+      "summary_zh": "非商业学习和研究中的三维灯光、材质和镜头诊断。仅作目录记录。",
+      "individually_enabled": true,
+      "listed_in_session": true
     },
     {
       "id": "lemo-opuscar",
@@ -2681,8 +2689,13 @@
       "summary_zh": "需求复述、验收方法和协作说明的原始参考。"
     },
     {
+      "id": "pstack-codex-20261230",
+      "skill_files": 3,
+      "summary_zh": "任务执行、方法选择和项目偏好的原始参考。"
+    },
+    {
       "id": "skill-management",
-      "skill_files": 1687,
+      "skill_files": 1722,
       "summary_zh": "历史管理快照和备份，含重复文件。"
     },
     {

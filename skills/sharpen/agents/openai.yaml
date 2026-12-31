@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Refine a task prompt"
+  short_description: "Refine a task prompt with pstack"
+  default_prompt: "Use $sharpen for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

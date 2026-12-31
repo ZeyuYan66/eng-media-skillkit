@@ -8,11 +8,11 @@ description: >-
   "生成过孔", "创建矩形", "画多边形", "添加文字标注", "生成TSchText的格式",
   "生成TNetClass的格式", "生成EasyEDA格式", "生成嘉立创EDA格式",
   "generate via format", "create component", "draw wire", "add pad"
-when_to_use: 当需要生成任何嘉立创EDA/EasyEDA 格式数据时使用。包括原理图元素（TSchLine、TSchPin、TSchComponent 等）、PCB 元素（TPcbVia、TPcbPad、TPcbLine、TPcbPoly 等）、面板元素（TPanelPoly、TPanelString 等）、规则元素（TRuleSelector、TRule、TRuleTemplate 等）、元数据（TMFont、TMBlob、TMBoard 等）及其他类型定义中的格式。
-argument-hint: <type> [field-values]
 allowed-tools: Bash Read Write Edit Glob
 license: MIT
 metadata:
+  when_to_use: 当需要生成任何嘉立创EDA/EasyEDA 格式数据时使用。包括原理图元素（TSchLine、TSchPin、TSchComponent 等）、PCB 元素（TPcbVia、TPcbPad、TPcbLine、TPcbPoly 等）、面板元素（TPanelPoly、TPanelString 等）、规则元素（TRuleSelector、TRule、TRuleTemplate 等）、元数据（TMFont、TMBlob、TMBoard 等）及其他类型定义中的格式。
+  argument-hint: <type> [field-values]
   author: EasyEDA
   version: 1.5.0
 ---

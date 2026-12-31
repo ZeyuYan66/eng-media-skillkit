@@ -43,6 +43,9 @@ GROUPS = {
     "学习和团队协作 · Study and teamwork":
         "grill-me grill-with-docs grilling handoff scaffold-exercises setup-matt-pocock-skills "
         "teach to-questionnaire triage wait-what writing-for-agents",
+    "需求、验收与复盘 · pstack workflows":
+        "in-your-own-words reframe sharpen bro correct no-prose create-verification-skill "
+        "maintain-verification-skill poteto-mode poteto-help setup-pstack",
     "网页与视觉设计 · Web and visual design":
         "brandkit design-taste-frontend-v1 design-taste-frontend-v2-experimental emil-design-eng "
         "figma-designer frontend-design gpt-taste high-end-visual-design image-to-code "
@@ -97,11 +100,11 @@ def render():
         "",
         "[中文安装说明](../README.md) · [English setup](../README.en.md)",
         "",
-        "按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。选装列的 engineering 表示工科，video 表示剪辑。"
+        "按 Ctrl+F 或 ⌘F 查用途，点技能名查看说明。选装列的 engineering 表示工科，video 表示剪辑，pstack 表示需求与验收。"
         "标为「—」的技能可单独安装或随全包安装。"
         "部分任务还需安装对应软件，参见[工具依赖](../THIRD_PARTY.md)。",
         "",
-        "Use Ctrl+F or ⌘F to find a task. Select a name to read its guide. Entries marked “—” "
+        "Use Ctrl+F or ⌘F to find a task. The pstack profile covers requirements and verification. Entries marked “—” "
         "are available individually or with the full kit. Some workflows need "
         "[additional software](../THIRD_PARTY.en.md).",
         "",
@@ -110,6 +113,7 @@ def render():
         "python install.py list --search CAD",
         "python install.py list --profile engineering",
         "python install.py list --profile video",
+        "python install.py list --profile pstack",
         "python install.py install --profile engineering --profile video --dry-run",
         "python install.py install --skill academic-plotting --skill lab-demo-edit",
         "```",

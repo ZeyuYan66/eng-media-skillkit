@@ -2,6 +2,9 @@ name: Verify offline installer
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+env:
+  KIT_VERSION: '1.4.0'
+  KIT_COUNT: '93'
 
 jobs:
   install:
@@ -19,8 +22,30 @@ jobs:
       - run: python tools/render_sources.py --check
       - run: python tools/render_english.py --check
       - run: python tools/skill_index.py --check
-      - name: Build a release from the checkout
-        run: python tools/build_release.py 1.3.0 --output build-check
+      - name: Build both formats from a clean checkout
+        if: github.ref_type != 'tag'
+        run: python tools/build_release.py ${{ env.KIT_VERSION }} --output build-check --xz
+      - name: Fetch the tagged packages and check the published manifest
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "v$KIT_VERSION"
+          for attempt in 1 2 3 4 5; do
+            if gh release download "$GITHUB_REF_NAME" --dir build-check --clobber \
+              --pattern "eng-media-skillkit-$GITHUB_REF_NAME.zip" \
+              --pattern "eng-media-skillkit-$GITHUB_REF_NAME.tar.xz" \
+              --pattern SHA256SUMS.txt && \
+              test -s "build-check/eng-media-skillkit-$GITHUB_REF_NAME.zip" && \
+              test -s "build-check/eng-media-skillkit-$GITHUB_REF_NAME.tar.xz" && \
+              test -s build-check/SHA256SUMS.txt; then
+              break
+            fi
+            sleep 8
+          done
+          cmp downloads/SHA256SUMS.txt build-check/SHA256SUMS.txt
       - name: Prepare FFmpeg, GIF and EasyEDA example dependencies
         if: runner.os == 'Linux'
         run: |
@@ -33,8 +58,10 @@ jobs:
           cp skills/easyeda-format-skill/package*.json "$RUNNER_TEMP/eda/"
           npm ci --prefix "$RUNNER_TEMP/eda" --ignore-scripts --no-audit --no-fund --replace-registry-host=always
           echo "NODE_PATH=$RUNNER_TEMP/eda/node_modules" >> "$GITHUB_ENV"
-      - name: Verify and test the published ZIP
-        run: python tools/verify_release.py downloads/eng-media-skillkit-v1.3.0.zip --skills 82
+      - name: Verify ZIP and compact archive against the checkout and run the suite
+        run: >-
+          python tools/verify_release.py build-check/eng-media-skillkit-v${{ env.KIT_VERSION }}.zip
+          --also build-check/eng-media-skillkit-v${{ env.KIT_VERSION }}.tar.xz --skills ${{ env.KIT_COUNT }}
 
   engineering-data:
     runs-on: ubuntu-latest

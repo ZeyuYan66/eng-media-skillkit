@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Poteto mode"
+  short_description: "Poteto mode with pstack"
+  default_prompt: "Use $poteto-mode for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

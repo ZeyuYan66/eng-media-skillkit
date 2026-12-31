@@ -1,11 +1,16 @@
-"""Verify skill provenance and package a deterministic, offline-installable ZIP."""
+"""Verify provenance and build offline ZIP and optional compact tar.xz packages."""
 
 import argparse
+from contextlib import ExitStack
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import stat
+import subprocess
+import tarfile
+import tempfile
 import zipfile
 
 
@@ -52,27 +57,43 @@ def check_skills():
 
 
 def paths():
-    yield from (ROOT / name for name in INCLUDE_FILES)
-    for name in INCLUDE_DIRS:
-        for path in (ROOT / name).rglob("*"):
-            if set(path.relative_to(ROOT).parts) & IGNORED or path.suffix in {".pyc", ".pyo"}:
-                continue
-            info = path.lstat()
-            if path.is_symlink() or getattr(info, "st_file_attributes", 0) & 1024:
-                raise ValueError(f"links are unsupported: {path.relative_to(ROOT)}")
-            if path.is_file():
-                yield path
-            elif not path.is_dir():
-                raise ValueError(f"unsupported file type: {path.relative_to(ROOT)}")
+    """Inspect roots as well as children. Never descend into links or local dependencies."""
+    tracked = None
+    if (ROOT / ".git").exists():
+        tracked = set(subprocess.check_output(
+            ["git", "ls-files", "-z", "--", *INCLUDE_FILES, *INCLUDE_DIRS], cwd=ROOT,
+        ).decode("utf-8").split("\0"))
+
+    def visit(path):
+        if path.name in IGNORED or path.suffix.lower() in {".pyc", ".pyo"}:
+            return
+        info = path.lstat()
+        rel = path.relative_to(ROOT).as_posix()
+        if path.is_symlink() or getattr(info, "st_file_attributes", 0) & 1024:
+            raise ValueError(f"links are unsupported: {rel}")
+        if (path.name.startswith(".") or path.suffix.lower() in {".pem", ".key", ".p12", ".pfx"}
+                or path.name.lower().endswith((".local.json", ".local.toml"))):
+            raise ValueError(f"unexpected local file: {rel}")
+        if stat.S_ISDIR(info.st_mode):
+            for child in path.iterdir():
+                yield from visit(child)
+        elif stat.S_ISREG(info.st_mode):
+            if tracked is not None and rel not in tracked:
+                raise ValueError(f"untracked release file: {rel}")
+            yield path
+        else:
+            raise ValueError(f"unsupported file type: {rel}")
+
+    for name in (*INCLUDE_FILES, *INCLUDE_DIRS):
+        yield from visit(ROOT / name)
 
 
-def build(version, output):
-    count = check_skills()
-    files = sorted(paths(), key=lambda path: path.relative_to(ROOT).as_posix())
-    output.mkdir(parents=True, exist_ok=True)
-    archive = output / f"eng-media-skillkit-v{version}.zip"
+def write_archives(files, archive, compact):
     seen = set()
-    with zipfile.ZipFile(archive, "w") as bundle:
+    with ExitStack() as stack:
+        bundle = stack.enter_context(zipfile.ZipFile(archive, "w"))
+        if compact:
+            tar = stack.enter_context(tarfile.open(compact, "w:xz", format=tarfile.PAX_FORMAT, preset=6))
         for path in files:
             name = "eng-media-skillkit/" + path.relative_to(ROOT).as_posix()
             if name.casefold() in seen:
@@ -82,25 +103,52 @@ def build(version, output):
             mode = 0o755 if path.suffix == ".sh" else 0o644
             entry.create_system = 3
             entry.external_attr = (stat.S_IFREG | mode) << 16
-            bundle.writestr(entry, release_bytes(path), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            data = release_bytes(path)
+            bundle.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            if compact:
+                member = tarfile.TarInfo(name)
+                member.size = len(data)
+                member.mode = mode
+                member.mtime = 1767225600
+                tar.addfile(member, io.BytesIO(data))
+
+
+def build(version, output, xz=False):
+    files = sorted(paths(), key=lambda path: path.relative_to(ROOT).as_posix())
+    count = check_skills()
+    output.mkdir(parents=True, exist_ok=True)
     digest_file = output / "SHA256SUMS.txt"
+    if digest_file.is_symlink():
+        raise ValueError("checksum list must not be a link")
     previous = digest_file.read_text(encoding="utf-8").splitlines() if digest_file.exists() else []
-    checksums = [line for line in previous if not line.endswith(f"  {archive.name}")]
-    checksums.append(f"{digest}  {archive.name}")
-    digest_file.write_text("\n".join(checksums) + "\n", encoding="utf-8", newline="\n")
-    print(f"{archive.name}: {count} skills, {len(files)} files, {archive.stat().st_size} bytes")
-    print(digest)
+    with tempfile.TemporaryDirectory(dir=output) as temp:
+        archive = Path(temp) / f"eng-media-skillkit-v{version}.zip"
+        compact = archive.with_suffix(".tar.xz") if xz else None
+        write_archives(files, archive, compact)
+        packages = [archive, compact] if compact else [archive]
+        checksums = [line for line in previous if not any(line.endswith(f"  {p.name}") for p in packages)]
+        for package in packages:
+            digest = hashlib.sha256(package.read_bytes()).hexdigest()
+            checksums.append(f"{digest}  {package.name}")
+        pending = Path(temp) / digest_file.name
+        pending.write_text("\n".join(checksums) + "\n", encoding="utf-8", newline="\n")
+        for package in packages:
+            size = package.stat().st_size
+            package.replace(output / package.name)
+            print(f"{package.name}: {count} skills, {len(files)} files, {size} bytes")
+        pending.replace(digest_file)
+        print("\n".join(checksums[-len(packages):]))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--xz", action="store_true", help="also build a compact tar.xz with the same files")
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", args.version):
         parser.error("use a numeric version (for example, 1.0.0)")
-    build(args.version, args.output)
+    build(args.version, args.output, xz=args.xz)
 
 
 if __name__ == "__main__":

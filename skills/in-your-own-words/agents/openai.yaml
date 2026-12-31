@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Restate a request"
+  short_description: "Restate a request with pstack"
+  default_prompt: "Use $in-your-own-words for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

@@ -32,6 +32,10 @@ PROFILES = {
         "lab-demo-edit ffmpeg capcut-edit video-edit slack-gif-creator "
         "openmotion-bilingual-captions openmotion-caption-styling"
     ).split(),
+    "pstack": (
+        "in-your-own-words reframe sharpen bro correct no-prose "
+        "create-verification-skill maintain-verification-skill poteto-mode poteto-help setup-pstack"
+    ).split(),
 }
 
 
@@ -349,7 +353,7 @@ def read_index(bundled):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("action", nargs="?", default="install",
                         choices=["install", "list", "status", "update", "uninstall"])
     parser.add_argument("--dest", type=Path, default=default_dest(), help="target skills directory")

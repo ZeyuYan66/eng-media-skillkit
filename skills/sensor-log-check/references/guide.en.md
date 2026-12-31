@@ -8,7 +8,8 @@ From the skill folder, run `python scripts/check_log.py assets/sensor.csv --expe
 
 - Use a comma-separated UTF-8 CSV, with or without a BOM. Combine `time`, `timestamp` or `t` with `_s`, `_ms` or `_us`. For a custom clock, specify both fields as in `--time-column tick --unit ms`.
 - By default the script checks timing only. Repeat `--value-column` for each numeric channel. It counts missing, nonnumeric and nonfinite cells. Instrument limits and accuracy need a separate assessment.
-- `observed_hz` is the reciprocal of the median positive interval between consecutive readings. Intervals over 1.5 times the expected period count as `long_interval`. Without an expected rate, the median sets the baseline, so a consistently slow sensor may go unnoticed. Invalid timestamps break adjacency. With no positive interval the rate is unknown.
+- `observed_hz` is the reciprocal of the median positive interval between consecutive readings. With `--expected-hz`, intervals above 1.5 nominal periods count as `long_interval` and those below two thirds of a period count as `short_interval`. Both thresholds allow equality. A 5 ms step at 100 Hz is short.
+- Without a nominal rate, only long intervals relative to the median are flagged. A uniform change in speed can go unnoticed. Invalid timestamps break adjacency. With no positive interval the rate is unknown. A custom clock suffix such as `_ms` must agree with `--unit`.
 - The JSON report gives totals in `issues` and up to five line references per category in `examples`. Add `--strict` to return exit code 1 for findings. Input errors return 2.
 
 Report the timing reference and the affected rows. A long interval can reflect a pause, lost samples or a clock problem. Check acquisition notes before splitting the series, removing data or interpolating.

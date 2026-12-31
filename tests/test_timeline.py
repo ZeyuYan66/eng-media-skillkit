@@ -63,6 +63,24 @@ class TimelineTests(unittest.TestCase):
             self.assertIn(b"exceeds video duration", run.stderr)
             self.assertFalse(output.exists())
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg and FFprobe")
+    def test_matroska_video_tag_excludes_start_offset_and_longer_audio(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source, output = Path(folder) / "shots.csv", Path(folder) / "demo.srt"
+            subprocess.run(["ffmpeg", "-v", "error", "-itsoffset", "0.24", "-f", "lavfi",
+                            "-i", "color=s=160x90:r=25:d=1", "-f", "lavfi",
+                            "-i", "anullsrc=r=48000:cl=mono:d=2", "-c:v", "libx264",
+                            "-c:a", "pcm_s16le", "reading.mkv"], cwd=folder, check=True, timeout=30)
+            for end, valid in [("1.001", False), ("1.000", True)]:
+                source.write_text(f"source,in,out,caption\nreading.mkv,0,{end},读数\n", encoding="utf-8")
+                run = run_timeline(source, output, "--media-dir", folder)
+                self.assertEqual(run.returncode == 0, valid, run.stderr)
+                self.assertEqual(output.exists(), valid)
+                if valid:
+                    self.assertIn("00:00:01,000", output.read_text(encoding="utf-8-sig"))
+                else:
+                    self.assertIn(b"exceeds video duration", run.stderr)
+
     def test_uncaptioned_shots_preview_but_do_not_export_empty_srt(self):
         with tempfile.TemporaryDirectory() as folder:
             source, output = Path(folder) / "shots.csv", Path(folder) / "demo.srt"

@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Create acceptance checks"
+  short_description: "Create acceptance checks with pstack"
+  default_prompt: "Use $create-verification-skill for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

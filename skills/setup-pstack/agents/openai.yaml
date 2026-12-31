@@ -1,0 +1,6 @@
+interface:
+  display_name: "pstack · Project preferences"
+  short_description: "Project preferences with pstack"
+  default_prompt: "Use $setup-pstack for this task following the project constraints."
+policy:
+  allow_implicit_invocation: false

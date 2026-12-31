@@ -1,11 +1,12 @@
 ---
 name: presenting-conference-talks
 description: Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral talks, spotlight presentations, or invited talks for ML and systems conferences.
-version: 1.0.0
-author: Orchestra Research
 license: MIT
-tags: [Presenting Conference Talks, Beamer, PPTX, Slides, Speaker Notes, OSDI, SOSP, ASPLOS, NeurIPS, ICML]
-dependencies: [python-pptx>=0.6.21]
+metadata:
+  version: 1.0.0
+  author: Orchestra Research
+  tags: [Presenting Conference Talks, Beamer, PPTX, Slides, Speaker Notes, OSDI, SOSP, ASPLOS, NeurIPS, ICML]
+  dependencies: [python-pptx>=0.6.21]
 ---
 
 # Presenting Conference Talks: From Paper to Slides

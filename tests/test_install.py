@@ -345,10 +345,11 @@ class InstallerTests(unittest.TestCase):
         self.cli()
 
     def test_default_destination(self):
-        with mock.patch.dict(os.environ, {"CODEX_HOME": str(self.root / "codex")}):
+        # Restoring all of os.environ can drop empty native variables on Windows.
+        # Only simulate the lookup used by the installer.
+        with mock.patch.object(installer, "os", environ={"CODEX_HOME": str(self.root / "codex")}):
             self.assertEqual(installer.default_dest(), self.root / "codex" / "skills")
-        with mock.patch.dict(os.environ):
-            os.environ.pop("CODEX_HOME", None)
+        with mock.patch.object(installer, "os", environ={}):
             with mock.patch.object(Path, "home", return_value=self.root):
                 self.assertEqual(installer.default_dest(), self.root / ".agents" / "skills")
 

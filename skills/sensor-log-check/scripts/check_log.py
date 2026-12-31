@@ -40,12 +40,13 @@ def columns(header, name, unit, channels):
         name, = candidates
     if name not in header:
         raise ValueError(f"time column not found: {name}")
-    match = TIME.fullmatch(name)
+    match = re.search(r"_(s|ms|us)$", name, re.IGNORECASE)
     if match:
         inferred = match.group(1).lower()
         if unit and inferred != unit:
             raise ValueError(f"--unit disagrees with {name}")
-        unit = inferred
+        if TIME.fullmatch(name):
+            unit = inferred
     if not unit:
         raise ValueError("specify --unit s, ms or us for a custom time column")
     for field in channels:
@@ -104,6 +105,8 @@ def inspect_log(path, time_column, unit, channels, expected_hz):
         for first, second, delta in intervals:
             if 2 * delta > 3 * reference:
                 report("long_interval", second, previous_line=first, interval_ms=float(delta * 1000))
+            elif expected_hz and 3 * delta < 2 * reference:
+                report("short_interval", second, previous_line=first, interval_ms=float(delta * 1000))
     return {
         "rows": rows, "time_column": time_column, "time_unit": unit,
         "value_columns": channels, "positive_intervals": len(intervals),
@@ -122,7 +125,7 @@ def main():
     parser.add_argument("--unit", choices=UNITS, help="required for custom time column names")
     parser.add_argument("--value-column", action="append", default=[],
                         help="also check this numeric channel for missing or invalid data (repeatable)")
-    parser.add_argument("--expected-hz", help="nominal sample rate for the 1.5-period gap threshold")
+    parser.add_argument("--expected-hz", help="flag intervals outside 2/3 to 1.5 nominal periods")
     parser.add_argument("--strict", action="store_true", help="exit 1 when the report flags issues")
     args = parser.parse_args()
     rate = None

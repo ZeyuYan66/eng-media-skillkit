@@ -2,7 +2,7 @@
 
 [简体中文](SOURCES.md) · English
 
-Source snapshot from 2026-12-29. Links point to the upstream revisions on record. Follow upstream license and setup instructions when using their workflows. See [Third-party skills](../THIRD_PARTY.en.md) for the copies distributed in the ZIP.
+Source snapshot from 2026-12-31. Links point to the upstream revisions on record. Follow upstream license and setup instructions when using their workflows. See [Third-party skills](../THIRD_PARTY.en.md) for the copies distributed in the ZIP.
 
 ## Personal skill entries
 
@@ -65,7 +65,7 @@ Source snapshot from 2026-12-29. Links point to the upstream revisions on record
 | `grilling` | Pinned upstream revision | [mattpocock/skills · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grilling) |
 | `hallmark` | Pinned upstream revision | [Nutlope/hallmark · 04977e15](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark) |
 | `handoff` | Pinned upstream revision | [mattpocock/skills · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/handoff) |
-| `humanizer` | Pinned upstream revision | [blader/humanizer · a32f2440](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072) |
+| `humanizer` | Pinned upstream revision | [blader/humanizer · 772ddef0](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) |
 | `hyperframes` | Catalog entry | See the catalog for its purpose. |
 | `i-have-adhd` | Pinned upstream revision | [ayghri/i-have-adhd · 658a9d0f](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd) |
 | `image-to-editable-ppt` | Pinned upstream revision | [ningzimu/image-to-editable-ppt-skill · b7be494e](https://github.com/ningzimu/image-to-editable-ppt-skill/tree/b7be494e31a0ed56ef98716891db5474606b8cdf) |
@@ -74,6 +74,7 @@ Source snapshot from 2026-12-29. Links point to the upstream revisions on record
 | `jianying-create` | Catalog entry | See the catalog for its purpose. |
 | `karpathy-guidelines` | Pinned upstream revision | [multica-ai/andrej-karpathy-skills · 2c606141](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines) |
 | `last30days` | Pinned upstream revision | [mvanhorn/last30days-skill · a854f3bc](https://github.com/mvanhorn/last30days-skill/tree/a854f3bcb2c4344d7498426d653378510f8b253a/skills/last30days) |
+| `lead-cinematic-visualization` | Catalog entry | The AzenYes (LeaderAI) noncommercial study and research license v1 restricts redistribution. Catalog entry only. |
 | `lemo-opuscar` | Pinned upstream revision | [lemomo-ai/lemo-opuscar · 00a7f9ec](https://github.com/lemomo-ai/lemo-opuscar/tree/00a7f9ec99c8686265a8ca4ed9a3fdaaf27ea6f4/plugin/skills/lemo-opuscar) |
 | `literature-review` | Pinned upstream revision | [K-Dense-AI/scientific-agent-skills · a25cf9ec](https://github.com/K-Dense-AI/scientific-agent-skills/tree/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/literature-review) |
 | `matlab-analyze-spectrum` | Pinned upstream revision | [matlab/matlab-agentic-toolkit · 032b4b60](https://github.com/matlab/matlab-agentic-toolkit/tree/032b4b605999b1f4adecaac1efa1c9faad41adf6/skills-catalog/signal-processing/matlab-analyze-spectrum) |
@@ -91,7 +92,7 @@ Source snapshot from 2026-12-29. Links point to the upstream revisions on record
 | `planning-with-files` | Pinned upstream revision | [OthmanAdi/planning-with-files · 3cc19dff](https://github.com/OthmanAdi/planning-with-files/tree/3cc19dff50082b3e3bb79b92a48393ce1fcb91ce/skills/planning-with-files) |
 | `ponytail` | Pinned upstream revision | [DietrichGebert/ponytail · 96608e07](https://github.com/DietrichGebert/ponytail/tree/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail) |
 | `prc-legal-review` | Catalog entry | See the catalog for its purpose. |
-| `pstack` | Pinned upstream revision | [cursor/plugins · 0a7e681e](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack) |
+| `pstack` | Pinned upstream revision | [cursor/plugins · af458a9b](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack) · The 11 packaged methods each point to their own upstream revision. |
 | `public-apis` | Catalog entry | See the catalog for its purpose. |
 | `python-pro` | Pinned upstream revision | [Jeffallan/claude-skills · 3ec73623](https://github.com/Jeffallan/claude-skills/tree/3ec73623cbee63121b9d5717ada358ca2d50889c/plugin/skills/python-pro) |
 | `quotation-generator` | Local entry | The local quotation skill has no verified upstream revision on record. |
