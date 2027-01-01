@@ -26,7 +26,7 @@ PROFILES = {
         "engineering-media-studio drawio-skill cad cadquery-llm engineering-drawing print3d "
         "easyeda-format-skill embedded-systems pcb robot-perception ros2 tf2-transforms "
         "experimental-design statistical-power uncertainty-and-units pandas-pro "
-        "statistical-analysis academic-plotting python-pro sensor-log-check"
+        "statistical-analysis academic-plotting python-pro sensor-log-check calibration-fit"
     ).split(),
     "video": (
         "lab-demo-edit ffmpeg capcut-edit video-edit slack-gif-creator "

@@ -2,13 +2,13 @@
 
 简体中文 · [English](CATALOG.en.md)
 
-本目录整理自 2026-12-31 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。下载包提供的技能见[双语清单](SKILLS.md)，使用方法见[安装说明](../README.md)。
+本目录整理自 2027-01-01 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。下载包提供的技能见[双语清单](SKILLS.md)，使用方法见[安装说明](../README.md)。
 
 | 来源 | 盘点结果 | 如何理解 |
 | --- | --- | --- |
 | 个人技能目录 | 130 个顶层条目 | 106 个未关闭独立入口，24 个由 7 个工作台调用。发布时会话列出了其中 104 个入口。 |
 | 系统技能 | 7 个磁盘条目 | 当次会话列出 4 个，随 Codex 提供。 |
-| 会话中的插件技能 | 112 个 | 来自 24 个插件；启用状态、版本及账号条件由宿主管理。 |
+| 会话中的插件技能 | 130 个 | 来自 25 个插件；启用状态、版本及账号条件由宿主管理。 |
 | 其他插件缓存 | 54 条 | 当前会话未列出该来源与版本，其中可含同名技能。 |
 | 本地参考库 | 23 个集合 | 共 3,258 份 SKILL.md 文件，含源码副本和历史快照。 |
 
@@ -182,7 +182,7 @@
 
 ## 会话中的插件技能
 
-展开包名查看逐项说明。调用时可使用“插件名:技能名”；英文大小写以表中声明为准。
+展开插件名查看用途。Adobe 条目需要宿主中的 Adobe 服务，未收录到离线安装包。具体可用功能和账号要求以宿主为准。
 
 <details>
 <summary>airtable · 7.0.0（3 项）</summary>
@@ -194,6 +194,34 @@
 | `airtable-cli` | 管理 Airtable 数据表、字段与记录。 |
 | `airtable-filters` | 组合条件以筛选记录。 |
 | `airtable-overview` | 理解工作区、数据库、表和记录的结构。 |
+
+</details>
+
+<details>
+<summary>Adobe · 11.0.0（18 项）</summary>
+
+插件来源 `openai-curated-remote`。
+
+| 技能名 | 适用任务 |
+| --- | --- |
+| `adobe-batch-edit-photos` | 为同一组照片批量应用一致的调整。 |
+| `adobe-before-and-after-image-edit` | 把原图与修改版放在一起，比较局部和整体效果。 |
+| `adobe-cleanup-audio` | 改善口播录音的清晰度，减轻干扰声。 |
+| `adobe-create-mockups` | 把设计放入产品或展示场景，预览实际效果。 |
+| `adobe-create-social-variations` | 把同一设计调整为适合不同社交平台的版本。 |
+| `adobe-design-from-template` | 从模板开始，用自己的文案和素材完成版面。 |
+| `adobe-design-to-pdf` | 将完成的设计导出为便于分享的 PDF。 |
+| `adobe-edit-quick-cut` | 从已有视频中挑选片段，剪出一个短版。 |
+| `adobe-expand-image` | 扩展画面边缘，适配新的构图或宽高比。 |
+| `adobe-firefly-boards` | 在 Firefly Boards 上收集视觉参考并整理设计方向。 |
+| `adobe-fonts` | 在 Adobe Fonts 中查找适合版面的字体。 |
+| `adobe-match-style` | 参考已有素材统一图片的视觉风格。 |
+| `adobe-product-photo-cutout` | 分离产品主体，准备透明背景的商品图。 |
+| `adobe-remove-replace-objects` | 在指定区域移除或替换画面中的物体。 |
+| `adobe-retouch-portraits` | 按指定范围调整人像照片的细节。 |
+| `adobe-standardize-headshots` | 统一一组头像的构图、背景与呈现方式。 |
+| `adobe-stock-search-and-license` | 检索 Adobe Stock 素材，按需确认授权和费用。 |
+| `adobe-summarize-media` | 整理媒体内容要点，帮助确定值得回看的片段。 |
 
 </details>
 

@@ -2,13 +2,13 @@
 
 [简体中文](CATALOG.md) · English
 
-Snapshot from 2026-12-31. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
+Snapshot from 2027-01-01. Browse personal skills by task and extensions by plugin. See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.
 
 | Source | Count | Scope |
 | --- | --- | --- |
 | Personal skill directory | 130 entries | 106 individually enabled and 24 routed through 7 workbenches. 104 appeared in the session. |
 | System | 7 entries | 4 appeared in the session. |
-| Plugin skills in session | 112 | Provided by 24 plugins. |
+| Plugin skills in session | 130 | Provided by 25 plugins. |
 | Other plugin cache entries | 54 | May include another version of a skill listed elsewhere. |
 | Local reference library | 23 collections | 3,258 SKILL.md files including snapshots and copies. |
 
@@ -180,7 +180,7 @@ Personal entries count once at the top level. Plugin entries are counted by prov
 
 ## Plugin skills in the session
 
-Expand a plugin to browse its skills. The host manages versions, availability, and account requirements.
+Expand a plugin to browse its skills. Adobe entries require the host’s Adobe service and are excluded from the offline installer. The host manages availability and account requirements.
 
 <details>
 <summary>airtable · 7.0.0 (3 entries)</summary>
@@ -192,6 +192,34 @@ Provider `openai-curated-remote`.
 | `airtable-cli` | Manage Airtable tables, fields, and records. |
 | `airtable-filters` | Combine conditions to filter records. |
 | `airtable-overview` | Understand workspaces, bases, tables, and records. |
+
+</details>
+
+<details>
+<summary>Adobe · 11.0.0 (18 entries)</summary>
+
+Provider `openai-curated-remote`.
+
+| Skill | Purpose |
+| --- | --- |
+| `adobe-batch-edit-photos` | Apply a consistent edit to a batch of photos. |
+| `adobe-before-and-after-image-edit` | Compare an edited photo with the original. |
+| `adobe-cleanup-audio` | Reduce distracting noise in a voice recording. |
+| `adobe-create-mockups` | Preview artwork on products or in a display setting. |
+| `adobe-create-social-variations` | Adapt one design to several social media formats. |
+| `adobe-design-from-template` | Customize a design template with supplied text and media. |
+| `adobe-design-to-pdf` | Export a finished design as a shareable PDF. |
+| `adobe-edit-quick-cut` | Select excerpts from existing footage to make a short cut. |
+| `adobe-expand-image` | Extend image edges to fit a new crop or aspect ratio. |
+| `adobe-firefly-boards` | Collect visual references and develop ideas in Firefly Boards. |
+| `adobe-fonts` | Find typefaces in Adobe Fonts for a layout. |
+| `adobe-match-style` | Use a reference to align the visual style of images. |
+| `adobe-product-photo-cutout` | Isolate a product for use on a transparent background. |
+| `adobe-remove-replace-objects` | Remove or replace selected objects in a photo. |
+| `adobe-retouch-portraits` | Retouch selected details in portraits. |
+| `adobe-standardize-headshots` | Make framing and backgrounds consistent across headshots. |
+| `adobe-stock-search-and-license` | Find Adobe Stock assets and check licensing and cost before use. |
+| `adobe-summarize-media` | Summarize media and identify sections worth reviewing. |
 
 </details>
 

@@ -370,7 +370,8 @@ class ShippedBundleTests(unittest.TestCase):
             self.assertTrue({"ffmpeg", "capcut-edit", "lab-demo-edit"} <= video)
             self.assertTrue({"cadquery-llm", "uncertainty-and-units", "embedded-systems"} <= engineering)
             self.assertIn("sensor-log-check", engineering)
-            self.assertEqual((len(engineering), len(video)), (20, 7))
+            self.assertIn("calibration-fit", engineering)
+            self.assertEqual((len(engineering), len(video)), (21, 7))
             self.assertTrue(engineering.isdisjoint(video))
             catalog = (ROOT / "docs/SKILLS.md").read_text(encoding="utf-8")
             for label, expected in (("engineering", engineering), ("video", video)):

@@ -2,9 +2,20 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.5.0 · 2027-01-01
+
+[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/SHA256SUMS.txt) · [94 skills](SKILLS.md)
+
+- Fit a line to sensor readings with [calibration-fit](../skills/calibration-fit/references/guide.en.md). The SVG includes residuals and highlights ties. The JSON flags extrapolation.
+- [sensor-log-check](../skills/sensor-log-check/references/guide.en.md) reads nanosecond clocks, bracketed units, TSV and semicolon exports. A conflicting `tick_ns --unit us` now stops with an error.
+- [lab-demo-edit](../skills/lab-demo-edit/references/guide.en.md) renders H.264 MP4s with optional AAC and selectable subtitles. Rounding each cumulative cut time keeps video, sound and subtitles aligned. Local FFmpeg and FFprobe are required for rendering.
+- Engineering now has 21 skills. The video profile has 7. The full collection has 94. The 18 new Adobe entries in the [catalog](CATALOG.en.md) require a separate service.
+
+Upgrading an existing selection? Run `python install.py update`, then `python install.py install --skill calibration-fit` if you want the new skill. Reuse the original `--dest` if applicable. See the [worked examples](../README.en.md#from-calibration-data-to-a-75-second-demo).
+
 ## v1.4.0 · 2026-12-31
 
-[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [93 skills](SKILLS.md) · [pstack](PSTACK.md)
+[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [93 skills](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.4.0/docs/SKILLS.md) · [pstack](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.4.0/docs/PSTACK.md)
 
 - Install 11 bilingual pstack methods individually or as a profile. Humanizer is now at 5.0.2. The 22 existing entries with additional front matter use Codex metadata and retain explicit invocation controls where applicable.
 - A 5 ms interval at a nominal 100 Hz is flagged as `short_interval`. Custom timestamp suffixes must agree with the requested unit.
@@ -83,11 +94,11 @@ python tools/render_sources.py
 python tools/render_english.py
 python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.4.0 --output downloads --xz
-python tools/verify_release.py downloads/eng-media-skillkit-v1.4.0.zip --also downloads/eng-media-skillkit-v1.4.0.tar.xz --skills 93
+python tools/build_release.py 1.5.0 --output downloads --xz
+python tools/verify_release.py downloads/eng-media-skillkit-v1.5.0.zip --also downloads/eng-media-skillkit-v1.5.0.tar.xz --skills 94
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.4.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.4.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt). For the compact download, substitute the `.tar.xz` filename.
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.5.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.5.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/SHA256SUMS.txt). For the compact download, substitute the `.tar.xz` filename.
 
 ## Resolve installation conflicts
 

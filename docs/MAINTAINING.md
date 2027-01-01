@@ -2,9 +2,20 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.5.0 · 2027-01-01
+
+[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/SHA256SUMS.txt) · [94 skills](SKILLS.md)
+
+- 新增 [calibration-fit](../skills/calibration-fit/SKILL.md)，用 Python 输出标定曲线、残差图和外推标记。并列最大绝对偏差会一起标出。
+- [sensor-log-check](../skills/sensor-log-check/SKILL.md) 支持纳秒时钟、带括号的单位、制表符和分号。修复了把 `tick_ns` 当作微秒读取，导致采样率相差 1000 倍的问题。
+- [lab-demo-edit](../skills/lab-demo-edit/SKILL.md) 用本机 FFmpeg 和 FFprobe 按镜头表导出 H.264 MP4，保留声音与可开关的字幕。剪辑点按累计时长对齐到帧，避免逐镜取整累积偏差。
+- 工科 21 项，剪辑 7 项，全包 94 项。[目录](CATALOG.md)补录了 18 个需要单独服务的 Adobe 入口。
+
+升级时用 `python install.py update` 更新原选择，按需运行 `python install.py install --skill calibration-fit` 补装新技能。原来用过 `--dest` 时请沿用相同路径。[运行示例](../README.md#从标定数据到-75-秒演示短片)
+
 ## v1.4.0 · 2026-12-31
 
-[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [93 skills](SKILLS.md) · [pstack](PSTACK.md)
+[tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) · [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [SHA-256](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt) · [93 skills](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.4.0/docs/SKILLS.md) · [pstack](https://github.com/ZeyuYan66/eng-media-skillkit/blob/v1.4.0/docs/PSTACK.md)
 
 - 新增 11 个 pstack 方法，支持需求复述、项目验收和复盘。可单独安装，也可整组安装。Humanizer 升级到 5.0.2。为 22 个原有技能调整 Codex 元数据，保留手动调用限制。
 - 传感器日志新增过快采样提醒。标称 100 Hz、间隔 5 ms 的记录会被标为 `short_interval`。自定义时间列的单位与后缀冲突时停止，避免把毫秒当成秒。
@@ -83,11 +94,11 @@ python tools/render_sources.py
 python tools/render_english.py
 python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.4.0 --output downloads --xz
-python tools/verify_release.py downloads/eng-media-skillkit-v1.4.0.zip --also downloads/eng-media-skillkit-v1.4.0.tar.xz --skills 93
+python tools/build_release.py 1.5.0 --output downloads --xz
+python tools/verify_release.py downloads/eng-media-skillkit-v1.5.0.zip --also downloads/eng-media-skillkit-v1.5.0.tar.xz --skills 94
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.4.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.4.0.zip`，将输出与[官方校验值](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/SHA256SUMS.txt)中该版本所在行对照。 校验省流量版时，将命令中的文件名改为对应的 `.tar.xz` 文件。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.5.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.5.0.zip`，将输出与[官方校验值](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/SHA256SUMS.txt)中该版本所在行对照。 校验省流量版时，将命令中的文件名改为对应的 `.tar.xz` 文件。
 
 ## 处理安装冲突
 

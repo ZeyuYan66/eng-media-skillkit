@@ -24,13 +24,17 @@ def group_by(rows, key):
     return groups
 
 
+def plugin_label(name):
+    return {"app-69312da8e4dc81919370cb86fd172b6c": "Adobe"}.get(name, name)
+
+
 def plugin_tables(rows):
     lines = []
     packages = group_by(rows, lambda r: (r["plugin"], r["provider"], r["version"]))
     for (name, provider, version), group in sorted(packages.items()):
         lines.extend([
             "<details>",
-            f"<summary>{name} · {version}（{len(group)} 项）</summary>",
+            f"<summary>{plugin_label(name)} · {version}（{len(group)} 项）</summary>",
             "",
             f"插件来源 `{provider}`。",
             "",
@@ -102,7 +106,8 @@ def render(data):
         "",
         "## 会话中的插件技能",
         "",
-        "展开包名查看逐项说明。调用时可使用“插件名:技能名”；英文大小写以表中声明为准。",
+        "展开插件名查看用途。Adobe 条目需要宿主中的 Adobe 服务，未收录到离线安装包。"
+        "具体可用功能和账号要求以宿主为准。",
         "",
         *plugin_tables(visible_plugins),
         "## 其他插件缓存",

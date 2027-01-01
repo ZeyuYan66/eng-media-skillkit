@@ -2,7 +2,7 @@
 
 [简体中文](SOURCES.md) · English
 
-Source snapshot from 2026-12-31. Links point to the upstream revisions on record. Follow upstream license and setup instructions when using their workflows. See [Third-party skills](../THIRD_PARTY.en.md) for the copies distributed in the ZIP.
+Source snapshot from 2027-01-01. Links point to the upstream revisions on record. Follow upstream license and setup instructions when using their workflows. See [Third-party skills](../THIRD_PARTY.en.md) for the copies distributed in the ZIP.
 
 ## Personal skill entries
 

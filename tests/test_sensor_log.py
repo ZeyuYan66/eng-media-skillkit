@@ -89,6 +89,25 @@ class SensorLogTests(unittest.TestCase):
         self.assertIsNone(report["observed_hz"])
         self.assertEqual(len(report["examples"]["duplicate_time"]), 5)
 
+    def test_nanosecond_clocks_and_oscilloscope_units(self):
+        report = self.check_csv("timestamp_ns;V\n1700000000000000001;1\n1700000000001000001;2\n",
+                                "--delimiter", "semicolon", "--expected-hz", "1000", "--strict")
+        self.assertEqual((report["time_unit"], report["observed_hz"]), ("ns", 1000))
+        for name in ("time_µs", "t_μs", "Time [us]", "Timestamp (µs)"):
+            with self.subTest(header=name):
+                log = f"{name}\tV\n0\t1\n250\t2\n500\t3\n"
+                report = self.check_csv(log, "--delimiter", "tab", "--value-column", "V")
+                self.assertEqual((report["time_unit"], report["observed_hz"]), ("us", 4000))
+
+    def test_clock_in_brackets_or_nanoseconds_must_agree_with_unit(self):
+        for name, wrong in [("tick_ns", "us"), ("Scope [ms]", "s"), ("Tick (μs)", "ms")]:
+            with self.subTest(header=name):
+                self.assertIn("disagrees", self.check_csv(f"{name},V\n0,1\n10,2\n",
+                              "--time-column", name, "--unit", wrong, code=2))
+        data = "time_ns,time_ms,force_N\n0,0,1\n1000000,1,2\n"
+        self.check_csv(data, code=2)
+        self.assertEqual(self.check_csv(data, "--time-column", "time_ms")["observed_hz"], 1000)
+
     def test_ambiguous_units_malformed_data_and_invalid_rates_fail_cleanly(self):
         valid = "time_ms,V\n0,1\n10,2\n"
         for data, options in [

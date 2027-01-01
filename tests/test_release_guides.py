@@ -47,7 +47,8 @@ class GuideTests(unittest.TestCase):
                     self.assertIn("](docs/SKILLS.md)", text)
                     self.assertIn("install.py list --search", text)
                     for snippet in ("--profile engineering", "--profile video", "--profile pstack", "--dry-run",
-                                    "sensor-log-check/scripts/check_log.py", "--media-dir docs/examples"):
+                                    "sensor-log-check/scripts/check_log.py", "--media-dir docs/examples",
+                                    "calibration-fit/scripts/fit.py", "--mp4 "):
                         self.assertIn(snippet, text)
 
     def test_bilingual_index_matches_the_shipped_skills(self):
@@ -62,7 +63,8 @@ class GuideTests(unittest.TestCase):
         for name in ("README.md", "README.en.md", "docs/SKILLS.md", "THIRD_PARTY.md", "THIRD_PARTY.en.md",
                      "docs/MAINTAINING.md", "docs/MAINTAINING.en.md", "docs/DATA-EXAMPLES.md",
                      "skills/lab-demo-edit/SKILL.md", "skills/lab-demo-edit/references/guide.en.md",
-                     "skills/sensor-log-check/SKILL.md", "skills/sensor-log-check/references/guide.en.md"):
+                     "skills/sensor-log-check/SKILL.md", "skills/sensor-log-check/references/guide.en.md",
+                     "skills/calibration-fit/SKILL.md", "skills/calibration-fit/references/guide.en.md"):
             guide = ROOT / name
             for link in re.findall(r"\]\(([^)]+)\)", guide.read_text(encoding="utf-8")):
                 url = urlsplit(link)

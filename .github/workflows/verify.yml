@@ -3,8 +3,8 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 env:
-  KIT_VERSION: '1.4.0'
-  KIT_COUNT: '93'
+  KIT_VERSION: '1.5.0'
+  KIT_COUNT: '94'
 
 jobs:
   install:

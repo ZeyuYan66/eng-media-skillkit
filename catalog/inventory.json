@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-31",
+  "snapshot_date": "2027-01-01",
   "personal": [
     {
       "id": "3d-printing",
@@ -1173,6 +1173,168 @@
       "id": "airtable-overview",
       "name": "airtable-overview",
       "summary_zh": "理解工作区、数据库、表和记录的结构。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-batch-edit-photos",
+      "name": "adobe-batch-edit-photos",
+      "summary_zh": "为同一组照片批量应用一致的调整。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-before-and-after-image-edit",
+      "name": "adobe-before-and-after-image-edit",
+      "summary_zh": "把原图与修改版放在一起，比较局部和整体效果。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-cleanup-audio",
+      "name": "adobe-cleanup-audio",
+      "summary_zh": "改善口播录音的清晰度，减轻干扰声。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-create-mockups",
+      "name": "adobe-create-mockups",
+      "summary_zh": "把设计放入产品或展示场景，预览实际效果。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-create-social-variations",
+      "name": "adobe-create-social-variations",
+      "summary_zh": "把同一设计调整为适合不同社交平台的版本。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-design-from-template",
+      "name": "adobe-design-from-template",
+      "summary_zh": "从模板开始，用自己的文案和素材完成版面。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-design-to-pdf",
+      "name": "adobe-design-to-pdf",
+      "summary_zh": "将完成的设计导出为便于分享的 PDF。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-edit-quick-cut",
+      "name": "adobe-edit-quick-cut",
+      "summary_zh": "从已有视频中挑选片段，剪出一个短版。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-expand-image",
+      "name": "adobe-expand-image",
+      "summary_zh": "扩展画面边缘，适配新的构图或宽高比。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-firefly-boards",
+      "name": "adobe-firefly-boards",
+      "summary_zh": "在 Firefly Boards 上收集视觉参考并整理设计方向。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-fonts",
+      "name": "adobe-fonts",
+      "summary_zh": "在 Adobe Fonts 中查找适合版面的字体。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-match-style",
+      "name": "adobe-match-style",
+      "summary_zh": "参考已有素材统一图片的视觉风格。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-product-photo-cutout",
+      "name": "adobe-product-photo-cutout",
+      "summary_zh": "分离产品主体，准备透明背景的商品图。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-remove-replace-objects",
+      "name": "adobe-remove-replace-objects",
+      "summary_zh": "在指定区域移除或替换画面中的物体。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-retouch-portraits",
+      "name": "adobe-retouch-portraits",
+      "summary_zh": "按指定范围调整人像照片的细节。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-standardize-headshots",
+      "name": "adobe-standardize-headshots",
+      "summary_zh": "统一一组头像的构图、背景与呈现方式。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-stock-search-and-license",
+      "name": "adobe-stock-search-and-license",
+      "summary_zh": "检索 Adobe Stock 素材，按需确认授权和费用。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "app-69312da8e4dc81919370cb86fd172b6c",
+      "version": "11.0.0",
+      "id": "adobe-summarize-media",
+      "name": "adobe-summarize-media",
+      "summary_zh": "整理媒体内容要点，帮助确定值得回看的片段。",
       "listed_in_session": true
     },
     {

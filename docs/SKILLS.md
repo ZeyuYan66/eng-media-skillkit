@@ -1,4 +1,4 @@
-# 93 个可安装技能 · 93 installable skills
+# 94 个可安装技能 · 94 installable skills
 
 [中文安装说明](../README.md) · [English setup](../README.en.md)
 
@@ -21,7 +21,7 @@ python install.py install --skill academic-plotting --skill lab-demo-edit
 | Skill | 用途 | Purpose | 选装 · Profile |
 | --- | --- | --- | --- |
 | [engineering-media-studio](../skills/engineering-media-studio/SKILL.md) | 串联课程设计、建模、实验记录和答辩演示，核对交付文件。 | Plan an engineering project from CAD and lab data through the final presentation. | engineering |
-| [lab-demo-edit](../skills/lab-demo-edit/SKILL.md) | 预览实验镜头表，核对视频时长，导出剪映可用的 SRT 字幕。 | Preview a shot list, check video durations and export SRT subtitles for CapCut. | video |
+| [lab-demo-edit](../skills/lab-demo-edit/SKILL.md) | 按实验镜头表剪出 MP4，核对音画时长，导出剪映可用的 SRT 字幕。 | Cut an MP4 from a shot list, check audio and video timing and export SRT subtitles for CapCut. | video |
 | [drawio-skill](../skills/drawio-skill/SKILL.md) | 制作和校验可编辑的实验流程图与工程框图。 | Create and validate editable lab workflows and engineering block diagrams. | engineering |
 
 ## 机械建模与 3D 打印 · CAD and 3D printing
@@ -51,7 +51,8 @@ python install.py install --skill academic-plotting --skill lab-demo-edit
 
 | Skill | 用途 | Purpose | 选装 · Profile |
 | --- | --- | --- | --- |
-| [sensor-log-check](../skills/sensor-log-check/SKILL.md) | 检查传感器和串口 CSV 的采样率、时间戳和缺失读数。 | Check sensor CSV sampling rates, repeated timestamps, gaps and missing readings. | engineering |
+| [sensor-log-check](../skills/sensor-log-check/SKILL.md) | 检查传感器和串口 CSV、TSV 的采样率、纳秒时间戳、间隔和缺失读数。 | Check sensor CSV and TSV logs for sampling rates, nanosecond timestamps, gaps and missing readings. | engineering |
+| [calibration-fit](../skills/calibration-fit/SKILL.md) | 用实验 CSV 做线性标定，绘制拟合线和残差图，标记超出量程的预测。 | Fit a calibration line to sensor readings, plot residuals and flag predictions outside the measured range. | engineering |
 | [experimental-design](../skills/experimental-design/SKILL.md) | 安排多因素实验、独立重复、随机顺序和分组，生成试验表。 | Plan factorial experiments, independent replicates, randomized runs and blocks. | engineering |
 | [statistical-power](../skills/statistical-power/SKILL.md) | 按预期效应估算样本量、统计功效或最小可检测差异。 | Estimate sample size, statistical power or a minimum detectable effect. | engineering |
 | [uncertainty-and-units](../skills/uncertainty-and-units/SKILL.md) | 换算工程单位，检查量纲，传播测量不确定度并整理误差预算。 | Convert engineering units, check dimensions and propagate measurement uncertainty. | engineering |

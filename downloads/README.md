@@ -8,6 +8,7 @@ Packages live in GitHub Releases. Older ZIPs link to fixed commits. Replace book
 
 | 版本 · Version | 下载 · Download |
 | --- | --- |
+| v1.5.0 | [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.zip) · [tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.5.0/eng-media-skillkit-v1.5.0.tar.xz) |
 | v1.4.0 | [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.zip) · [tar.xz](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.4.0/eng-media-skillkit-v1.4.0.tar.xz) |
 | v1.3.0 | [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.3.0/eng-media-skillkit-v1.3.0.zip) |
 | v1.2.0 | [ZIP](https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.2.0/eng-media-skillkit-v1.2.0.zip) |

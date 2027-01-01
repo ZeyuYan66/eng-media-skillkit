@@ -13,12 +13,16 @@ ORIGINAL = {
         "Plan an engineering project from CAD and lab data through the final presentation.",
     ),
     "lab-demo-edit": (
-        "预览实验镜头表，核对视频时长，导出剪映可用的 SRT 字幕。",
-        "Preview a shot list, check video durations and export SRT subtitles for CapCut.",
+        "按实验镜头表剪出 MP4，核对音画时长，导出剪映可用的 SRT 字幕。",
+        "Cut an MP4 from a shot list, check audio and video timing and export SRT subtitles for CapCut.",
+    ),
+    "calibration-fit": (
+        "用实验 CSV 做线性标定，绘制拟合线和残差图，标记超出量程的预测。",
+        "Fit a calibration line to sensor readings, plot residuals and flag predictions outside the measured range.",
     ),
     "sensor-log-check": (
-        "检查传感器和串口 CSV 的采样率、时间戳和缺失读数。",
-        "Check sensor CSV sampling rates, repeated timestamps, gaps and missing readings.",
+        "检查传感器和串口 CSV、TSV 的采样率、纳秒时间戳、间隔和缺失读数。",
+        "Check sensor CSV and TSV logs for sampling rates, nanosecond timestamps, gaps and missing readings.",
     ),
 }
 
@@ -30,7 +34,8 @@ GROUPS = {
     "电子与机器人 · Electronics and robotics":
         "easyeda-format-skill embedded-systems pcb robot-perception robot-simulation ros2 tf2-transforms",
     "实验与数据分析 · Experiments and data analysis":
-        "sensor-log-check experimental-design statistical-power uncertainty-and-units pandas-pro statistical-analysis sql-pro",
+        "sensor-log-check calibration-fit experimental-design statistical-power uncertainty-and-units "
+        "pandas-pro statistical-analysis sql-pro",
     "视频剪辑与动效 · Video editing and motion":
         "capcut-edit ffmpeg video-edit slack-gif-creator openmotion-bilingual-captions "
         "openmotion-caption-styling openmotion-storyboard-to-motion gsap-core gsap-performance",

@@ -5,7 +5,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
-from render_catalog import group_by
+from render_catalog import group_by, plugin_label
 from render_sources import upstream
 
 
@@ -75,7 +75,7 @@ def plugin_key(row):
 def plugin_tables(lines, rows, descriptions):
     groups = group_by(rows, lambda row: (row["plugin"], row["provider"], row["version"]))
     for (name, provider, version), group in sorted(groups.items()):
-        lines.extend(["<details>", f"<summary>{name} · {version} ({len(group)} entries)</summary>",
+        lines.extend(["<details>", f"<summary>{plugin_label(name)} · {version} ({len(group)} entries)</summary>",
                       "", f"Provider `{provider}`.", ""])
         table(lines, ["Skill", "Purpose"],
               ((f"`{row['name']}`", descriptions[plugin_key(row)]) for row in group))
@@ -130,7 +130,8 @@ def render_catalog(data, tr):
     table(lines, ["Skill", "Purpose", "Availability"],
           ((f"`{row['name']}`", tr["system"][row["id"]], availability(row)) for row in system))
     lines.extend(["## Plugin skills in the session", "",
-                  "Expand a plugin to browse its skills. The host manages versions, availability, and account requirements.", ""])
+                  "Expand a plugin to browse its skills. Adobe entries require the host’s Adobe service and are "
+                  "excluded from the offline installer. The host manages availability and account requirements.", ""])
     plugin_tables(lines, current_plugins, tr["plugin_skills"])
     lines.extend(["## Other cached plugin entries", "",
                   "These versions had files in the local cache at the time of the snapshot.", ""])

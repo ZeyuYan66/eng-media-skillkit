@@ -15,7 +15,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGINAL = {"engineering-media-studio", "lab-demo-edit", "sensor-log-check"}
+ORIGINAL = {"engineering-media-studio", "lab-demo-edit", "sensor-log-check", "calibration-fit"}
 INCLUDE_DIRS = ("catalog", "docs", "skills", "tests", "tools")
 INCLUDE_FILES = (
     "install.py", "LICENSE", "README.md", "README.en.md",
