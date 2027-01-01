@@ -81,7 +81,9 @@ python skills/lab-demo-edit/scripts/timeline.py docs/examples/calibration-shots.
 
 10 N 对应的估计电压约为 5.101 mV，22 N 会标明外推。最大绝对残差并列出现在第 3、8、10 行。MP4 为 24 帧/秒，共 180 帧，播放时可关闭字幕查看原画。
 
-**传感器标定示例**用 11 组模拟数据展示从实验记录到答辩短片的过程。载荷从 0 增至 20 N，拟合斜率为 0.500 mV/N。短片为无声演示，在 2.50–3.75 秒留空字幕，方便观察读数。[数据 CSV](docs/examples/calibration.csv) · [标定图](docs/examples/calibration.png) · [7.5 秒成片](docs/examples/calibration.mp4) · [字幕 SRT](docs/examples/calibration.srt)
+**传感器标定示例**用 11 组模拟数据展示从实验记录到答辩短片的过程。载荷从 0 增至 20 N，拟合斜率为 0.500 mV/N。无声样片含中文和英文两条独立字幕轨，播放时可切换或关闭。2.50–3.75 秒留空字幕，方便观察读数。
+
+[数据 CSV](docs/examples/calibration.csv) · [标定图](docs/examples/calibration.png) · [7.5 秒双语样片](docs/examples/calibration.mp4) · [中文 SRT](docs/examples/calibration.srt) · [英文 SRT](docs/examples/calibration.en.srt)
 
 **可复核的示例文件**包括 30 × 20 × 15 mm 的双端开口套筒和 2.4 秒的模拟载荷动图。用 CAD 软件打开套筒时，检查是否为一个实体、壁厚是否为 2 mm。[建模方法](skills/cadquery-llm/patterns/common-patterns.md#rectangular-sleeve-for-step-export) · [STEP](docs/examples/sleeve.step) · [STL](docs/examples/sleeve.stl) · [载荷表盘 GIF](docs/examples/load-cell.gif)
 

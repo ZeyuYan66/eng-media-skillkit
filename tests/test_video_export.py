@@ -44,6 +44,23 @@ class ExportTests(unittest.TestCase):
         result = self.run_tool("ffprobe", "-show_streams", "-of", "json", self.mp4)
         return {s["codec_type"]: s for s in json.loads(result)["streams"]}
 
+    def test_demo_uses_separate_language_tracks_and_a_clean_picture(self):
+        video = EXAMPLE / "calibration.mp4"
+        # The space below the axis and above the progress line is reserved for captions.
+        # A second, burned-in caption would show through when the language is switched.
+        pixels = self.run_tool("ffmpeg", "-i", video, "-vf",
+                               "select='eq(n,15)+eq(n,69)+eq(n,149)',crop=1100:60:90:626,setpts=N/(24*TB)",
+                               "-pix_fmt", "gray", "-f", "rawvideo", "-")
+        self.assertEqual(len(pixels), 3 * 1100 * 60)
+        self.assertLess(max(pixels), 90)
+        tracks = json.loads(self.run_tool("ffprobe", "-show_streams", "-of", "json", video))["streams"]
+        self.assertEqual([s["tags"]["language"] for s in tracks if s["codec_type"] == "subtitle"],
+                         ["zho", "eng"])
+        for i, suffix in enumerate(("", ".en")):
+            text = self.run_tool("ffmpeg", "-i", video, "-map", f"0:s:{i}", "-f", "srt", "-")
+            expected = (EXAMPLE / f"calibration{suffix}.srt").read_text(encoding="utf-8").strip()
+            self.assertEqual(text.decode().replace("\r\n", "\n").strip(), expected)
+
     def test_calibration_full_length_and_selectable_captions(self):
         video = EXAMPLE / "calibration.mp4"
         before = video.read_bytes()

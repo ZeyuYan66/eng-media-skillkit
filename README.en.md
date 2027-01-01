@@ -81,7 +81,9 @@ python skills/lab-demo-edit/scripts/timeline.py docs/examples/calibration-shots.
 
 At 10 N the fitted response is 5.101 mV. The 22 N result is an extrapolation. Check rows 3, 8 and 10 for the largest absolute residuals. The MP4 has 180 frames at 24 fps. Turn the subtitle track off to see the original picture.
 
-**Sensor calibration example.** Eleven simulated readings between 0 and 20 N give a fitted slope of 0.500 mV/N. The silent demo leaves the screen free of captions from 2.50 to 3.75 seconds so viewers can follow the readings. [CSV data](docs/examples/calibration.csv) · [Plot](docs/examples/calibration.png) · [7.5-second video](docs/examples/calibration.mp4) · [Chinese SRT](docs/examples/calibration.srt)
+**Sensor calibration example.** Eleven simulated readings between 0 and 20 N give a fitted slope of 0.500 mV/N. The silent sample has separate Chinese and English subtitle tracks. Switch languages or turn captions off in your player. Both tracks leave a gap from 2.50 to 3.75 seconds so viewers can follow the readings.
+
+[CSV data](docs/examples/calibration.csv) · [Plot](docs/examples/calibration.png) · [7.5-second bilingual sample](docs/examples/calibration.mp4) · [English SRT](docs/examples/calibration.en.srt) · [Chinese SRT](docs/examples/calibration.srt)
 
 **Geometry and animation examples.** Inspect a 30 × 20 × 15 mm sleeve with two open ends, then check the timing of a 2.4-second simulated load gauge. The sleeve should import as one solid with 2 mm walls. [Modeling recipe](skills/cadquery-llm/patterns/common-patterns.md#rectangular-sleeve-for-step-export) · [STEP](docs/examples/sleeve.step) · [STL](docs/examples/sleeve.stl) · [Gauge GIF](docs/examples/load-cell.gif)
 
